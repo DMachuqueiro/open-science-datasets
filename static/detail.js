@@ -36,6 +36,7 @@ if (dialog && typeof dialog.showModal === "function") {
             if (!request.signal.aborted && dialog.open) {
                 // Fragmento renderizado pelo Flask com escape dos metadados externos.
                 content.innerHTML = html;
+                document.dispatchEvent(new Event("dataset-detail-loaded"));
             }
         } catch (error) {
             if (!request.signal.aborted && dialog.open) {

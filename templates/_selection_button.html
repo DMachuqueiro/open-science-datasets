@@ -1,0 +1,8 @@
+{% if dataset.identifier %}
+<button type="button" class="selection-toggle" hidden
+        data-selection-toggle data-source="{{ dataset.source }}"
+        data-identifier="{{ dataset.identifier }}"
+        data-title="{{ dataset.title or '' }}" data-doi="{{ dataset.doi or '' }}"
+        aria-pressed="false">Adicionar à seleção</button>
+<p data-selection-feedback role="status" hidden></p>
+{% endif %}

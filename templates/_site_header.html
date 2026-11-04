@@ -1,0 +1,15 @@
+{% from "_icons.html" import icon %}
+<a class="skip-link" href="#main-content">Saltar para o conteúdo</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="{{ url_for('index') }}" aria-label="Open Science Datasets — página inicial">
+            <span class="brand-mark">{{ icon('network') }}</span>
+            <span>Open Science<span class="brand-subtitle">DATASETS</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Navegação principal">
+            <a class="nav-link {% if dataset is not defined %}is-active{% endif %}" href="{{ url_for('index') }}" {% if dataset is not defined %}aria-current="page"{% endif %}>{{ icon('search') }}<span>Explorar</span></a>
+            <a class="nav-link" href="#selection-heading">{{ icon('bookmark') }}<span>A minha seleção</span></a>
+        </nav>
+        <span class="source-indicator">{{ icon('globe') }} Ciência aberta</span>
+    </div>
+</header>

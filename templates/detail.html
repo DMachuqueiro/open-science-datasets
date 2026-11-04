@@ -1,3 +1,4 @@
+{% from "_icons.html" import icon %}
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -5,11 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ dataset.title if dataset and dataset.title else 'Detalhe do dataset' }} — Open Science Datasets</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='selection.js') }}" defer></script>
 </head>
 <body>
-    <main>
-        <p><a href="{{ url_for('index', q=query, page=page) if query else url_for('index') }}">{{ 'Voltar à pesquisa — página ' ~ page if query else 'Pesquisar datasets' }}</a></p>
-        {% include "_detail_content.html" %}
+    {% include "_site_header.html" %}
+    <main id="main-content" class="page-shell detail-page">
+        <p class="back-link"><a data-back-to-search href="{{ url_for('index', q=query, page=page, **filter_params) if query else url_for('index') }}">{{ icon('back') }} {{ 'Voltar à pesquisa — página ' ~ page if query else 'Pesquisar datasets' }}</a></p>
+        <div class="detail-workspace">
+            <div class="detail-panel dataset-detail">{% include "_detail_content.html" %}</div>
+            <aside class="selection-sidebar">{% include "_selection.html" %}</aside>
+        </div>
     </main>
+    {% include "_site_footer.html" %}
 </body>
 </html>

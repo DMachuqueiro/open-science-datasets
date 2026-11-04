@@ -64,13 +64,14 @@ def _linked_page(value, expected):
     return None
 
 
-def search_datasets(query, page=1):
+def search_datasets(query, page=1, filters=None):
     query = query.strip()
     result = SearchPage(page=page)
     if not query:
         return result
     payload = _get_json(API_URL, {
-        "q": query, "type": "dataset", "size": RESULT_LIMIT, "page": page,
+        "q": filters.apply(query) if filters else query,
+        "type": "dataset", "size": RESULT_LIMIT, "page": page,
     })
     hits = as_dict(payload.get("hits"))
     records = hits.get("hits")

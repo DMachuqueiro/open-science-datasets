@@ -58,7 +58,8 @@ class DetailTests(unittest.TestCase):
             headers={"Accept": "application/json"}, timeout=REQUEST_TIMEOUT,
         )
         self.assertIn("Dataset de teste", page)
-        self.assertIn('href="/">Pesquisar datasets</a>', page)
+        self.assertIn('data-back-to-search href="/">', page)
+        self.assertIn('Pesquisar datasets</a>', page)
         self.assertIn('aria-label="Link para o registo original no Zenodo: Dataset de teste">Link</a>', page)
 
     def test_modal_uses_the_same_safe_metadata_without_page_wrapper(self):
@@ -219,6 +220,8 @@ class DetailTests(unittest.TestCase):
         self.record["links"]["self_html"] = "javascript:alert(5)"
         self.record["doi_url"] = "javascript:alert(6)"
         page = self.detail()
+        # Só este script estático da aplicação é permitido na página direta.
+        page = page.replace('<script src="/static/selection.js" defer></script>', "")
         for unsafe in ("<img", "<script", "<b>Texto</b>", "danger()", 'href="javascript:', 'href="data:'):
             with self.subTest(unsafe=unsafe):
                 self.assertNotIn(unsafe, page)

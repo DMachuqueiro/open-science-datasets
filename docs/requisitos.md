@@ -63,6 +63,17 @@ Não se assume a necessidade de contas de utilizador, de treinar modelos de IA n
 - Selecionar as APIs e os mecanismos de acesso efetivamente utilizados para o re3data e para o repositório integrado, verificando os campos e filtros disponíveis.
 - Escolher e documentar as normas existentes a suportar, incluindo o formato da descrição exportada. Um formato próprio, por si só, não satisfaz o RF15.
 - Definir o tamanho máximo do CSV e as operações de tratamento suportadas, incluindo o comportamento perante valores em falta e duplicados.
-- Definir onde são guardadas a seleção, as relações e as anotações, bem como a duração da sua conservação.
+- Definir onde são guardadas as relações e as anotações, bem como a duração da sua conservação. A seleção já usa `localStorage` no navegador, sem expiração definida pela aplicação, até ser removida pelo utilizador ou pelo navegador (ver README).
 
 Estas decisões completam os detalhes técnicos dos requisitos; não substituem as funcionalidades pedidas no enunciado.
+
+## 7. Validação da etapa de filtros e seleção
+
+| Requisito | Implementação e validação |
+|---|---|
+| RF03 | Filtros de publicação (desde/até), identificador da licença e extensão indexada pelo Zenodo, aplicados na API antes da paginação. Remoção conserva o termo e reinicia a página. `tests/test_filters.py` verifica pedidos, validação e contexto; `tests/check_browser.py` verifica a interface. Repositório é fixo em Zenodo nesta etapa; não há classificação de área científica. |
+| RF04 | Adicionar e remover nos resultados, no detalhe e no pop-up; painel de seleção com limpeza e persistência em `localStorage`, identificada por fonte e registo. `tests/check_browser.py` e `tests/browser_selection.js` verificam recuperação após novo carregamento, controlos sincronizados, duplicados e falhas de armazenamento. |
+| RNF01 / RNF02 | Erros de filtros e armazenamento apresentados na interface; o tratamento existente de falhas e limites HTTP da API mantém-se. |
+| RNF07 / RNF08 | Uma página remota por pedido; validação de filtros, acesso à API e persistência no navegador em componentes separados. |
+
+A execução e as limitações desta validação estão documentadas no README. Esta etapa não implementa comparação (RF05), relações (RF06), preparação para IA, exportação ou novas fontes.
