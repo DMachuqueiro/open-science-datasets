@@ -1,0 +1,14 @@
+{% from "_icons.html" import icon %}
+<section class="selection-panel" aria-labelledby="selection-heading">
+    <div class="selection-heading"><span class="selection-symbol">{{ icon('bookmark') }}</span><h2 id="selection-heading" tabindex="-1">A minha seleção</h2><span id="selection-count" class="selection-count"></span></div>
+    <p class="selection-intro">Reúne os datasets que interessam ao teu projeto.</p>
+    <noscript><p>A seleção de datasets precisa de JavaScript ativo no navegador.</p></noscript>
+    <div id="selection-controls" hidden>
+        <div id="selection-empty" class="selection-empty"><span class="empty-bookmark">{{ icon('bookmark') }}</span><p>Ainda não selecionaste datasets.</p><small>Adiciona datasets dos resultados para os teres sempre à mão.</small></div>
+        <ul id="selection-list"></ul>
+        <button type="button" class="secondary small-button" id="selection-clear" hidden>Limpar seleção guardada</button>
+        <p id="selection-status" role="status" aria-live="polite"></p>
+        <p id="selection-error" role="alert" hidden></p>
+    </div>
+    <p class="selection-storage">{{ icon('shield') }} Guardada neste navegador.</p>
+</section>

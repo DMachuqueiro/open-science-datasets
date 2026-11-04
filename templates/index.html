@@ -1,71 +1,145 @@
+{% from "_icons.html" import icon %}
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Descobre datasets científicos, explora os seus metadados e reúne os dados para o teu próximo projeto de inteligência artificial.">
     <title>Open Science Datasets</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <script src="{{ url_for('static', filename='detail.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='selection.js') }}" defer></script>
 </head>
 <body>
-    <main>
-        <h1>Open Science Datasets</h1>
-        <p>Descoberta de datasets científicos para inteligência artificial.</p>
-
-        <form action="{{ url_for('index') }}" method="get" role="search">
-            <label for="query">Pesquisar datasets</label>
-            <div class="search-controls">
-                <input type="search" id="query" name="q" value="{{ query }}"
-                       placeholder="Introduz palavras-chave" required>
-                <button type="submit">Pesquisar</button>
+    {% include "_site_header.html" %}
+    <main id="main-content" class="page-shell">
+        <section class="hero" aria-labelledby="page-heading">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-line"></span> UM UNIVERSO DE DADOS ABERTOS</p>
+                <h1 id="page-heading">A tua próxima descoberta<br>começa com <span>os dados certos.</span></h1>
+                <p class="hero-description">Explora datasets científicos, conhece os seus metadados e reúne os dados para o teu próximo projeto de inteligência artificial.</p>
             </div>
-        </form>
-
-        <p class="notice">Pesquisa no Zenodo, com até 20 datasets por página.</p>
-        {% if error %}
-        <p role="alert">{{ error }}</p>
-        {% elif query %}
-        <section aria-labelledby="results-heading">
-            <h2 id="results-heading">Resultados para “{{ query }}”</h2>
-            <p role="status">Página {{ search.page }} — {{ search.results|length }} datasets apresentados.
-                {% if search.total is not none %}
-                {% if not search.total_is_exact %}Pelo menos {% endif %}{{ search.total }} resultados indicados pelo Zenodo.
-                {% endif %}
-            </p>
-            {% if search.results %}
-            {% for dataset in search.results %}
-            <article>
-                <h3>{% if dataset.identifier %}<a data-dataset-detail aria-haspopup="dialog" aria-controls="dataset-dialog" href="{{ url_for('dataset_detail', identifier=dataset.identifier, q=query, page=search.page) }}">{{ dataset.title or 'Título não disponível.' }}</a>{% else %}{{ dataset.title or 'Título não disponível.' }}{% endif %}</h3>
-                <p>{{ dataset.short_description or 'Descrição não disponível.' }}</p>
-            </article>
-            {% endfor %}
-            {% else %}
-            {% if search.page > 1 %}
-            <p role="status">Não existem resultados nesta página.</p>
-            <p><a href="{{ url_for('index', q=query, page=1) }}">Voltar à primeira página da pesquisa</a></p>
-            {% else %}
-            <p role="status">Não foram encontrados datasets para esta pesquisa.</p>
-            {% endif %}
-            {% endif %}
-            <nav class="pagination" aria-label="Páginas dos resultados">
-                {% if search.previous_page %}
-                <a rel="prev" href="{{ url_for('index', q=query, page=search.previous_page) }}">Anterior — página {{ search.previous_page }}</a>
-                {% endif %}
-                <span aria-current="page">Página {{ search.page }}</span>
-                {% if search.next_page %}
-                <a rel="next" href="{{ url_for('index', q=query, page=search.next_page) }}">Seguinte — página {{ search.next_page }}</a>
-                {% endif %}
-            </nav>
+            <div class="hero-art" aria-hidden="true">
+                <svg viewBox="0 0 320 220" fill="none" focusable="false">
+                    <path d="M35 40h250M35 80h250M35 120h250M35 160h250M35 200h250M60 20v180M110 20v180M160 20v180M210 20v180M260 20v180" stroke="#dbe5f4" stroke-dasharray="2 6"/>
+                    <circle cx="164" cy="111" r="80" stroke="#c7d7ef" stroke-dasharray="4 7"/>
+                    <path d="m65 60 95 51 98-65M160 111l90 64M160 111l-104 60" stroke="#9ab7e9" stroke-width="1.5"/>
+                    <rect x="101" y="67" width="122" height="103" rx="14" fill="#dce6f8" transform="rotate(-7 101 67)"/>
+                    <rect x="111" y="57" width="122" height="103" rx="14" fill="white" stroke="#b9ceef"/>
+                    <rect x="126" y="74" width="27" height="27" rx="7" fill="#e9f0ff"/>
+                    <path d="M133 83h13m-13 5h13m-13 5h8" stroke="#3d6de0" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M164 82h47m-47 10h30M127 116h80m-80 10h65m-65 10h44" stroke="#d8e1ef" stroke-width="5" stroke-linecap="round"/>
+                    <rect x="43" y="38" width="42" height="42" rx="12" fill="white" stroke="#c7d7ef"/>
+                    <ellipse cx="64" cy="52" rx="10" ry="4" stroke="#527cc8" stroke-width="1.6"/>
+                    <path d="M54 52v14c0 5 20 5 20 0V52m-20 7c0 5 20 5 20 0" stroke="#527cc8" stroke-width="1.6"/>
+                    <circle cx="258" cy="46" r="18" fill="#e0f2ec" stroke="#b8ded0"/>
+                    <path d="m251 46 5 5 9-10" stroke="#3b8c75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="230" y="158" width="42" height="34" rx="10" fill="white" stroke="#c7d7ef"/>
+                    <path d="m241 176 6-6 6 4 9-9" stroke="#527cc8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="56" cy="171" r="9" fill="#b3c9ed" stroke="white" stroke-width="4"/>
+                    <circle cx="164" cy="20" r="4" fill="#97b4e3"/>
+                </svg>
+            </div>
         </section>
-        {% elif request.args.get('q') is not none %}
-        <p role="status">Introduz palavras-chave para pesquisar datasets no Zenodo.</p>
-        {% endif %}
-    </main>
-    <dialog id="dataset-dialog" aria-label="Detalhes do dataset">
-        <div class="dialog-controls">
-            <button type="button" id="close-dataset-dialog" autofocus>Fechar</button>
+
+        <div class="workspace">
+            <form class="search-panel" action="{{ url_for('index') }}" method="get" role="search">
+                <div class="panel-heading">
+                    <label for="query">Pesquisar datasets</label>
+                    <span class="source-badge">{{ icon('database') }} Zenodo</span>
+                </div>
+                <div class="search-controls">
+                    <div class="search-input">{{ icon('search') }}<input type="search" id="query" name="q" value="{{ query }}" placeholder="Introduz palavras-chave" required></div>
+                    <button type="submit">Pesquisar {{ icon('arrow') }}</button>
+                </div>
+                <fieldset class="filters">
+                    <legend>{{ icon('filter') }} Refinar pesquisa{% if filter_params %}<span class="filter-count">{{ filter_params|length }}</span>{% endif %}</legend>
+                    <div class="filter-grid">
+                        {% for key, label in [('date_from', 'Publicado desde'), ('date_to', 'Publicado até')] %}
+                        <div>
+                            <label for="{{ key }}">{{ label }}</label>
+                            <input type="date" id="{{ key }}" name="{{ key }}" value="{{ filters[key] }}" {% if filter_errors.get(key) %}aria-invalid="true" aria-describedby="{{ key }}-error"{% endif %}>
+                            {% if filter_errors.get(key) %}<p id="{{ key }}-error" class="field-error">{{ filter_errors[key] }}</p>{% endif %}
+                        </div>
+                        {% endfor %}
+                        <div>
+                            <label for="license">Licença</label>
+                            <input type="text" id="license" name="license" value="{{ filters.license }}" list="license-suggestions" maxlength="100" placeholder="Ex.: cc-by-4.0" {% if filter_errors.get('license') %}aria-invalid="true" aria-describedby="license-error"{% endif %}>
+                            <datalist id="license-suggestions"><option value="cc-by-4.0"><option value="cc0-1.0"><option value="cc-by-sa-4.0"><option value="mit"></datalist>
+                            {% if filter_errors.get('license') %}<p id="license-error" class="field-error">{{ filter_errors.license }}</p>{% endif %}
+                        </div>
+                        <div>
+                            <label for="file_format">Extensão do ficheiro</label>
+                            <input type="text" id="file_format" name="file_format" value="{{ filters.file_format }}" list="format-suggestions" maxlength="40" placeholder="Ex.: csv" aria-describedby="format-help{% if filter_errors.get('file_format') %} file_format-error{% endif %}" {% if filter_errors.get('file_format') %}aria-invalid="true"{% endif %}>
+                            <datalist id="format-suggestions"><option value="csv"><option value="json"><option value="parquet"><option value="xlsx"><option value="zip"></datalist>
+                            {% if filter_errors.get('file_format') %}<p id="file_format-error" class="field-error">{{ filter_errors.file_format }}</p>{% endif %}
+                        </div>
+                    </div>
+                    <div class="filter-actions">
+                        <small id="format-help">A extensão refere-se aos ficheiros publicados, sem pesquisar dentro de ZIPs.</small>
+                        <div><a class="reset-filters" href="{{ url_for('index', q=query) if query else url_for('index') }}">Remover filtros</a><button type="submit" class="secondary small-button">Aplicar filtros</button></div>
+                    </div>
+                </fieldset>
+            </form>
+
+            <aside class="selection-sidebar">{% include "_selection.html" %}</aside>
+
+            <div class="results-area">
+                {% if filter_errors %}
+                <div class="message-panel"><p role="alert">Corrige os filtros assinalados para pesquisar.</p></div>
+                {% elif error %}
+                <div class="message-panel"><h2>A pesquisa não ficou concluída</h2><p role="alert">{{ error }}</p></div>
+                {% elif query %}
+                <section aria-labelledby="results-heading">
+                    <div class="results-heading">
+                        <div><p class="eyebrow">EXPLORAR DATASETS</p><h2 id="results-heading">Resultados para “{{ query }}”</h2></div>
+                        <span class="page-badge">Página {{ search.page }}</span>
+                    </div>
+                    <p class="results-summary" role="status">Página {{ search.page }} — {{ search.results|length }} datasets apresentados.
+                        {% if search.total is not none %}{% if not search.total_is_exact %}Pelo menos {% endif %}{{ search.total }} resultados indicados pelo Zenodo.{% endif %}
+                    </p>
+                    {% if search.results %}
+                    <div class="result-list">
+                    {% for dataset in search.results %}
+                        <article>
+                            <div class="dataset-meta"><span class="dataset-type">{{ icon('database') }} DATASET</span><span>{{ dataset.source or 'Fonte não disponível' }}</span>{% if dataset.publication_date %}<span>{{ dataset.publication_date }}</span>{% endif %}</div>
+                            <h3>{% if dataset.identifier %}<a data-dataset-detail aria-haspopup="dialog" aria-controls="dataset-dialog" href="{{ url_for('dataset_detail', identifier=dataset.identifier, q=query, page=search.page, **filter_params) }}">{{ dataset.title or 'Título não disponível.' }}</a>{% else %}{{ dataset.title or 'Título não disponível.' }}{% endif %}</h3>
+                            <p class="dataset-description">{{ dataset.short_description or 'Descrição não disponível.' }}</p>
+                            {% if dataset.keywords %}<div class="keyword-tags" aria-label="Palavras-chave">{% for keyword in dataset.keywords[:3] %}<span>{{ keyword }}</span>{% endfor %}</div>{% endif %}
+                            <div class="dataset-card-footer">
+                                <div class="dataset-facts">{% if dataset.license and (dataset.license.identifier or dataset.license.name) %}<span>{{ icon('shield') }} {{ dataset.license.identifier or dataset.license.name }}</span>{% endif %}{% if dataset.files is not none %}<span>{{ icon('file') }} {{ dataset.files|length }} {{ 'ficheiro' if dataset.files|length == 1 else 'ficheiros' }}</span>{% endif %}</div>
+                                {% include "_selection_button.html" %}
+                            </div>
+                        </article>
+                    {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="empty-results">{{ icon('search', 'empty-icon') }}
+                        {% if search.page > 1 %}<h3>Chegaste ao fim desta página</h3><p role="status">Não existem resultados nesta página.</p><a href="{{ url_for('index', q=query, page=1, **filter_params) }}">Voltar à primeira página da pesquisa</a>
+                        {% else %}<h3>Vamos tentar outra pesquisa?</h3><p role="status">Não foram encontrados datasets para esta pesquisa.</p><p>Experimenta outras palavras-chave ou remove alguns filtros.</p>{% endif %}
+                    </div>
+                    {% endif %}
+                    <nav class="pagination" aria-label="Páginas dos resultados">
+                        <div>{% if search.previous_page %}<a rel="prev" href="{{ url_for('index', q=query, page=search.previous_page, **filter_params) }}">Anterior — página {{ search.previous_page }}</a>{% endif %}</div>
+                        <span aria-current="page">Página {{ search.page }}</span>
+                        <div>{% if search.next_page %}<a rel="next" href="{{ url_for('index', q=query, page=search.next_page, **filter_params) }}">Seguinte — página {{ search.next_page }}</a>{% endif %}</div>
+                    </nav>
+                </section>
+                {% else %}
+                <section class="discovery-empty" aria-labelledby="start-heading">
+                    <span class="empty-symbol">{{ icon('search') }}</span>
+                    <h2 id="start-heading">Que dados procuras?</h2>
+                    {% if request.args.get('q') is not none %}<p role="status">Introduz palavras-chave para pesquisar datasets no Zenodo.</p>{% else %}<p>Começa por um tema ou uma palavra-chave.<br>A tua próxima ideia pode estar nestes dados.</p>{% endif %}
+                    <div class="search-examples"><span>Experimenta</span>{% for term in ['climate', 'machine learning', 'biodiversity'] %}<a href="{{ url_for('index', q=term, **filter_params) }}">{{ term }} {{ icon('arrow') }}</a>{% endfor %}</div>
+                </section>
+                {% endif %}
+            </div>
         </div>
-        <div id="dataset-dialog-content" aria-live="polite"></div>
+    </main>
+    {% include "_site_footer.html" %}
+    <dialog id="dataset-dialog" aria-label="Detalhes do dataset">
+        <div class="dialog-controls"><span>{{ icon('database') }} Detalhes do dataset</span><button type="button" class="secondary small-button" id="close-dataset-dialog" autofocus>Fechar {{ icon('close') }}</button></div>
+        <div id="dataset-dialog-content" class="dataset-detail" aria-live="polite"></div>
     </dialog>
 </body>
 </html>

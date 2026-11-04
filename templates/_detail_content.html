@@ -6,6 +6,7 @@
         <p role="alert">{{ error }}</p>
         {% else %}
         <h1>{{ dataset.title or 'Título não disponível.' }}</h1>
+        {% include "_selection_button.html" %}
         <dl>
             <dt>Repositório de origem</dt><dd>{{ value(dataset.source) }}</dd>
             <dt>Identificador do registo</dt><dd>{{ value(dataset.identifier) }}</dd>
