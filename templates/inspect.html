@@ -1,0 +1,28 @@
+{% extends "workbench.html" %}
+{% block title %}Análise interna{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='analysis_controls.js') }}" defer></script><script src="{{ url_for('static', filename='inspection.js') }}" defer></script>{% endblock %}
+{% block content %}
+    {% if dataset %}<p class="back-link"><a href="{{ url_for('dataset_detail', identifier=dataset.identifier, q=query, page=page, **filter_params) }}">Voltar aos metadados do dataset</a></p>{% endif %}
+    <header class="workbench-heading"><p class="eyebrow">CONTEÚDO DOS FICHEIROS</p><h1>Análise interna</h1><p>Escolhe um ficheiro do dataset para conhecer a sua estrutura, valores e qualidade. São suportados apenas CSV e JSON.</p></header>
+    <div class="inspection-workspace">
+        <div class="workbench-panel">
+            {% if dataset %}<h2>{{ dataset.title or 'Dataset sem título' }}</h2><p class="workbench-muted">Ficheiros do registo Zenodo {{ dataset.identifier }}. A leitura só começa quando pedires a análise.</p>{% endif %}
+            {% if error %}<p class="workbench-error" role="alert">{{ error }}</p>{% endif %}
+            {% if dataset %}
+            <form id="inspection-form" action="{{ request.full_path }}#profile-heading" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                {% include "_dataset_file_select.html" %}
+                {% include "_csv_options.html" %}
+                <button type="submit" {% if not dataset.files or unsupported %}disabled{% endif %}>Analisar ficheiro</button>
+                <button type="submit" class="secondary" formaction="{{ url_for('workspaces.create', identifier=dataset.identifier) }}" {% if not dataset.files or unsupported %}disabled{% endif %}>Preparar para IA</button>
+                <p id="inspection-status" class="workbench-muted" role="status" aria-live="polite"></p>
+            </form>
+            {% endif %}
+        </div>
+        <aside class="inspection-sidebar">
+            <section class="analysis-note"><h2>CSV e JSON do próprio dataset</h2><p>Ficheiros públicos até <strong>5 MiB</strong>. A vista tabular aceita até <strong>50 000 registos</strong> e <strong>200 campos</strong>.</p><p>O CSV mostra colunas e tipos inferidos. O JSON mostra tipos nativos e um inventário dos objetos e listas aninhados.</p><p>A análise cobre o ficheiro completo aceite. Os exemplos e a pré-visualização são abreviados. ZIP e outros formatos não são analisados.</p></section>
+            {% include "_selection.html" %}
+        </aside>
+    </div>
+    {% if profile %}{% include "_profile_report.html" %}{% endif %}
+{% endblock %}

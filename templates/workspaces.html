@@ -1,0 +1,6 @@
+{% extends "workbench.html" %}
+{% block title %}As minhas preparações para IA{% endblock %}
+{% block content %}
+<header class="workbench-heading"><p class="eyebrow">DO DADO AO MODELO</p><h1>As minhas preparações para IA</h1><p>Nos detalhes de um dataset, abre <strong>Análise interna</strong>, escolhe um CSV ou JSON e usa <strong>Preparar para IA</strong>. As preparações são guardadas para este navegador.</p></header>
+<div class="panel-stack">{% for workspace in workspaces %}<article class="workbench-panel"><h2><a href="{{ url_for('workspaces.edit', identifier=workspace.id) }}">{{ workspace.title }}</a></h2><p class="workbench-muted">Criada em {{ workspace.created_at }}</p></article>{% else %}<p class="analysis-note">Ainda não criaste preparações. <a href="{{ url_for('index') }}">Pesquisar datasets</a>.</p>{% endfor %}</div>
+{% endblock %}

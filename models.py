@@ -28,6 +28,20 @@ class DataFile:
     size: Optional[int] = None
     url: Optional[str] = None
 
+    @property
+    def is_csv(self):
+        return bool((self.name and self.name.lower().endswith(".csv"))
+                    or (self.format and self.format.lower() in {"csv", "text/csv", "application/csv"}))
+
+    @property
+    def analysis_format(self):
+        if self.is_csv:
+            return "csv"
+        if ((self.name and self.name.lower().endswith(".json"))
+                or (self.format and self.format.lower().split(";", 1)[0] in {"json", "application/json", "text/json"})):
+            return "json"
+        return None
+
 
 @dataclass
 class RelatedResource:
@@ -56,6 +70,8 @@ class Dataset:
     access_conditions: Optional[str] = None
     embargo_date: Optional[str] = None
     related_resources: Optional[list[RelatedResource]] = None
+    formats: Optional[list[str]] = None
+    languages: Optional[list[str]] = None
 
     @property
     def short_description(self):

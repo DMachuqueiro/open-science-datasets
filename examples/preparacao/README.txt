@@ -1,0 +1,1 @@
+Dados preparados a partir de um ficheiro remoto. Consulte provenance.json, a licença da fonte e as anotações mlRole. Campos de contexto não são automaticamente removidos; exclua-os no treino. CSV mantém textos que podem ser fórmulas numa folha de cálculo; importe como texto. As normas validam a descrição; os valores são validados pelos tipos suportados antes da exportação.

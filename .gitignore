@@ -9,8 +9,16 @@ env/
 !.env.example
 .flaskenv
 instance/
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite3-journal
+*.sqlite-wal
+*.sqlite3-wal
+*.sqlite-shm
+*.sqlite3-shm
 
-# Ficheiros gerados por Python e ferramentas
+# Caches, compilação e cobertura de testes
 __pycache__/
 *.py[cod]
 .pytest_cache/

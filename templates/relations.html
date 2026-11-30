@@ -1,0 +1,17 @@
+{% extends "workbench.html" %}
+{% block title %}Relações entre datasets{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='relations.js') }}" defer></script>{% endblock %}
+{% macro relation_fields(row=none) %}
+<div class="csv-options-grid">{% for key,label in [('origin','Dataset de origem'),('target','Dataset de destino')] %}<label>{{ label }}<select name="{{ key }}" required data-relation-choice><option value="">Escolhe um dataset</option>{% for choice in choices %}<option value="{{ choice.reference }}" {% if row and row[key]==choice.reference %}selected{% endif %}>{{ choice.title }} · {{ choice.source }}</option>{% endfor %}</select></label>{% endfor %}</div>
+<label>Tipo de relação <select name="kind">{% for key,label in kinds.items() %}<option value="{{ key }}" {% if row and row.kind==key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+<label>Descrição (opcional) <textarea name="description" maxlength="1000">{{ row.description if row else '' }}</textarea></label>
+{% endmacro %}
+{% block content %}
+<header class="workbench-heading"><p class="eyebrow">LIGAR INFORMAÇÃO</p><h1>Relações entre datasets.</h1><p>Regista ligações entre os datasets da tua seleção. Estas relações são tuas; as relações publicadas pela fonte continuam nos detalhes de cada dataset.</p></header>
+<div class="comparison-workspace"><div class="panel-stack">
+<form method="post" class="workbench-panel form-stack" id="relation-create"><h2>Criar relação</h2><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{{ relation_fields() }}<button>Guardar relação</button><p class="form-help" id="relation-selection-notice">A escolha inclui o catálogo local. Com JavaScript, os campos mostram os datasets presentes na seleção deste navegador.</p></form>
+{% if error %}<p class="workbench-error" role="alert">{{ error }}</p>{% endif %}
+{% for row in relations %}<section class="workbench-panel"><h2>{{ row.origin_title }} → {{ row.target_title }}</h2><p>{{ kinds[row.kind] }} · {{ row.description }}</p><details><summary>Editar relação</summary><form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ row.id }}">{{ relation_fields(row) }}<button>Guardar alterações</button></form></details><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ row.id }}"><button class="secondary" name="action" value="delete">Eliminar relação</button></form></section>
+{% else %}<p class="analysis-note">Ainda não criaste relações. Pesquisa e seleciona datasets para começar.</p>{% endfor %}
+</div><aside>{% include "_selection.html" %}</aside></div>
+{% endblock %}

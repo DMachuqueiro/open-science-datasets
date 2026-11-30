@@ -1,30 +1,38 @@
-# open-science-datasets
+# Open Science Datasets
 
-Aplicação web para descoberta, comparação e preparação de datasets científicos para IA, com integrações previstas com OpenAIRE, Zenodo e re3data.
+Desenvolvemos uma aplicação web em Flask para descobrir, selecionar, comparar, relacionar e preparar datasets científicos para inteligência artificial. Integrámos as APIs do **Zenodo**, **OpenAIRE Graph** e **re3data** e criámos um catálogo pesquisável em **SQLite**.
 
-## Estado atual
+## Funcionalidades
 
-A aplicação Flask pesquisa datasets reais no Zenodo, com até 20 resultados por página e navegação **Anterior / Seguinte**. Permite filtrar por data de publicação, licença e extensão de ficheiro e manter uma seleção de datasets neste navegador. Cada título abre um pop-up com os metadados disponíveis, descrição completa, autores, licença, acesso, ficheiros e recursos associados, sem sair da pesquisa. A ligação ao registo original aparece apenas nos detalhes, com o texto **Link** e contexto adicional para leitores de ecrã. Comparação, relações introduzidas pelo utilizador, preparação para IA, normas e as outras integrações continuam previstas para etapas futuras.
+Implementámos as seguintes funcionalidades:
 
-## Interface
+- Pesquisa unificada no Zenodo e no OpenAIRE, consultados em paralelo na homepage, com paginação e identificação das fontes.
+- Filtros de datas, tipo de ficheiro e língua declarada, com indicação das diferenças de filtragem entre as fontes, e eliminação de duplicados da mesma página por DOI ou ligação Zenodo.
+- Pesquisa SQL dos metadados guardados, integrada na mesma página e com o mesmo termo e datas, incluindo acesso às cópias locais.
+- Detalhes em página ou pop-up, autores, DOI, licença, acesso, ficheiros e recursos associados.
+- Seleção persistente no navegador e comparação de 2 a 4 datasets, incluindo seleção mista Zenodo/OpenAIRE.
+- Relações criadas pelo utilizador: criar, consultar, editar e eliminar, com tipo e descrição.
+- **Análise interna** de ficheiros **CSV e JSON do próprio dataset**: dropdown dos ficheiros, formatos não suportados assinalados, colunas/campos, tipos, ausências, duplicados, exemplos e estrutura JSON aninhada.
+- Preparação para IA: escolher colunas, remover linhas incompletas e duplicados, preencher ausências, aparar espaços, anotar nomes/significado/tipos/papéis e indicar finalidade/tarefa.
+- Pré-visualização, histórico, desfazer transformação, repor original e guardar preparações.
+- Exportação ZIP com CSV, JSON, original, proveniência e descritores **Frictionless Data Package / Table Schema v1**, validados antes da descarga.
+- Descoberta de repositórios no re3data, respetivos temas, descrição e ligações.
 
-A interface usa uma barra de navegação comum, pesquisa e filtros agrupados, resultados em cartões com os metadados disponíveis e uma seleção lateral no computador. Em ecrãs pequenos, os painéis passam para uma coluna. A página de detalhe e o pop-up partilham o mesmo estilo, com foco visível para navegação por teclado e respeito pela preferência de movimento reduzido. Os ícones são SVG locais; não são necessárias fontes, bibliotecas de interface ou serviços externos adicionais.
+Optámos por analisar e preparar **CSV e JSON públicos do Zenodo**, escolhidos diretamente nos ficheiros de cada dataset. Os registos OpenAIRE com ligação a uma instância Zenodo encaminham para essa análise; nos restantes casos, apresentamos os metadados e as ligações disponíveis. Não incluímos upload de ficheiros locais.
 
-A renovação visual foi verificada com dados simulados em nove vistas no Edge, incluindo página inicial, resultados, seleção, detalhe e pop-up, com larguras de 320, 390, 768 e 1440 píxeis, sem transbordo horizontal. Os 53 testes Python e os 10 cenários de interação existentes passaram também com a nova interface. A frase informativa sobre o limite de resultados por página foi retirada da interface; a paginação mantém o comportamento documentado abaixo.
+Relacionámos os requisitos com a implementação e os testes na [matriz de validação](docs/entrega.md). Em [normas e mapeamento dos campos](docs/normas.md), documentámos as versões adotadas e o respetivo suporte.
 
 ## Instalar e executar
 
-É necessário Python 3.9 ou superior e acesso à Internet para instalar as dependências e consultar o Zenodo. Executar os comandos na pasta raiz do repositório. A integração utiliza `requests`, incluído em `requirements.txt`; se já existir um ambiente virtual, repetir a instalação das dependências.
+O projeto requer **Python 3.10 ou superior**, SQLite incluído no Python e ligação à Internet para instalar as dependências e consultar as fontes. Testámos a aplicação com Python 3.14. Usámos Flask, requests e jsonschema como dependências de execução.
 
-### Windows (PowerShell)
+### Windows / PowerShell
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m flask --app app run
 ```
-
-Os comandos usam diretamente o Python do ambiente virtual, sem ser necessário ativá-lo ou alterar a política de execução do PowerShell.
 
 ### Linux / macOS
 
@@ -34,158 +42,147 @@ python3 -m venv .venv
 .venv/bin/python -m flask --app app run
 ```
 
-Com o servidor a correr, abrir **http://127.0.0.1:5000/** no navegador. Introduzir palavras-chave, por exemplo `climate`, e carregar em **Pesquisar**. Usar **Seguinte** e **Anterior** para navegar em blocos de 20. Abrir um título para consultar os detalhes no pop-up; aí, **Link** permite visitar o registo original no Zenodo. Usar **Fechar** ou **Esc** para regressar à pesquisa, conservando a página e a posição.
+Abrir **http://127.0.0.1:5000/**. Para parar, usar **Ctrl+C**. O comando inicia o servidor local de desenvolvimento Flask.
 
-Para parar o servidor, usar **Ctrl+C** no terminal. Este comando inicia o servidor local de desenvolvimento do Flask.
+Escolhemos SQLite para simplificar a instalação. A aplicação cria as tabelas na primeira utilização, sem configuração manual de SQL. A pasta `instance/`, excluída do Git, contém:
 
-Não são necessárias chaves de API nem um ficheiro `.env` para esta pesquisa pública. Os ambientes virtuais, os ficheiros `.env` e as caches de Python estão excluídos pelo `.gitignore`.
+- `catalog.sqlite3`: metadados públicos consultados, relações e preparações.
+- `session.key`: chave local para assinar a identidade do navegador; é criada automaticamente e conservada entre reinícios.
 
-## Filtros de pesquisa (RF03)
+O catálogo começa vazio e é preenchido automaticamente com os metadados das pesquisas e dos detalhes consultados no Zenodo e no OpenAIRE. Guarda os registos consultados, em vez de uma cópia integral desses serviços.
 
-Introduzir palavras-chave e preencher um ou mais filtros antes de carregar em **Pesquisar** ou **Aplicar filtros**:
+### Configuração opcional
 
-| Filtro | Comportamento |
+| Variável de ambiente | Função |
 |---|---|
-| Publicado desde / até | Intervalo inclusivo de datas de publicação; qualquer extremo pode ficar vazio. |
-| Licença | Identificador da licença na fonte, como `cc-by-4.0`; as sugestões não limitam os identificadores aceites. |
-| Extensão do ficheiro | Extensão indexada pelo Zenodo, como `csv`, `json` ou `parquet`. Um registo corresponde se tiver pelo menos um ficheiro dessa extensão. Não inspeciona o interior de ZIPs. |
+| `DATABASE_PATH` | Caminho de um ficheiro SQLite alternativo; o diretório deve existir e permitir escrita. |
+| `SECRET_KEY` | Chave de sessão definida pelo administrador; se ausente, usa a chave local persistente. |
+| `OPENAIRE_TOKEN` | Token Bearer para o OpenAIRE, caso a fonte exija autenticação ou atribua limites específicos. |
 
-Os filtros são combinados na API antes da paginação, abrangendo toda a pesquisa. O termo, os filtros e a página mantêm-se ao navegar ou abrir um detalhe. Submeter o formulário ou usar **Remover filtros** reinicia a paginação; remover os filtros conserva as palavras-chave. Datas inválidas, intervalos invertidos e identificadores inválidos apresentam HTTP 400 e mensagens junto aos campos, sem consultar a API. Licenças e extensões são convertidas para minúsculas; a extensão admite um ponto inicial.
-
-Exemplo: pesquisar `climate`, datas `2020-01-01` a `2025-12-31`, licença `cc-by-4.0` e extensão `csv`. A API recebe `(climate) AND publication_date:[2020-01-01 TO 2025-12-31] AND license.identifier:"cc-by-4.0" AND filetype:"csv"`.
-
-O único repositório integrado é o Zenodo. Ainda não existem filtros por outros repositórios ou por uma classificação de área científica. O filtro de extensão usa o índice da fonte, independentemente de a resposta de metadados fornecer ou não um MIME type.
-
-## Seleção de trabalho (RF04)
-
-Usar **Adicionar à seleção** nos resultados ou nos detalhes, incluindo o pop-up. O painel **A minha seleção** apresenta a contagem, os títulos, a fonte e o DOI disponível. Permite consultar cada dataset, removê-lo individualmente ou usar **Limpar seleção guardada**. Os botões dos resultados e do pop-up refletem a mesma seleção, sem duplicar registos.
-
-A seleção usa `localStorage`, na chave versionada `open-science-datasets.selection.v1`, e conserva apenas fonte, identificador, título e DOI. Mantém-se após atualizar a página, fechar o navegador ou realizar outra pesquisa, até ser removida pelo utilizador ou pelo navegador. Não tem prazo de expiração definido pela aplicação. É específica do perfil do navegador e da origem (protocolo, domínio e porta); por exemplo, `localhost` e `127.0.0.1` têm seleções distintas. Os separadores da mesma origem recebem as alterações. Não são guardados ficheiros nem existe sincronização entre dispositivos.
-
-Os títulos e DOI no painel correspondem ao momento da seleção; abrir o detalhe consulta novamente a fonte. Uma falha ao guardar apresenta um erro e conserva a seleção anterior. Se os dados guardados forem ilegíveis, a aplicação comunica o problema e permite limpá-los explicitamente. A seleção requer JavaScript e armazenamento permitido; a pesquisa, os filtros e a consulta direta continuam disponíveis sem JavaScript.
-
-## Integração Zenodo
-
-Documentação oficial consultada em 28 de outubro de 2026:
-
-- [REST API — Records / List e Retrieve](https://developers.zenodo.org/#records): pesquisa, filtro por tipo, paginação, formatos e consulta de um registo pelo identificador.
-- [REST API — HTTP status codes](https://developers.zenodo.org/#http-status-codes): falhas HTTP, incluindo limites de utilização e indisponibilidade.
-- [REST API — Deposit metadata](https://developers.zenodo.org/#deposit-metadata): a descrição pode conter HTML, que é convertido em texto antes da apresentação.
-- [Guia oficial de pesquisa](https://help.zenodo.org/guides/search/), consultado em 4 de novembro de 2026: intervalos de publicação e campos `license.identifier` e `filetype` usados nos filtros.
-
-O servidor envia `GET https://zenodo.org/api/records/` com `q` igual ao termo introduzido quando não há filtros, ou combinado com os filtros descritos acima, `type=dataset`, `size=20` e `page`, usando `Accept: application/json`. Cada navegação consulta apenas a página pedida. A biblioteca HTTP codifica os parâmetros. A página atual, o termo e os filtros são conservados nos controlos de navegação e na ligação de regresso do detalhe.
-
-A navegação usa as ligações `links.prev` e `links.next` devolvidas pela API, convertidas em destinos locais. Se essas informações não existirem, um total exato permite determinar as páginas adjacentes. Totais ausentes não são inventados e totais com `relation=gte` são apresentados como limites inferiores. As ligações da API têm precedência sobre o total, respeitando os limites de navegação disponibilizados pela fonte. Parâmetros `page` não inteiros ou inferiores a 1 passam a 1. Uma página vazia posterior à primeira apresenta uma mensagem própria e uma ligação para reiniciar a pesquisa. Pedidos que o Zenodo rejeite, incluindo páginas fora dos seus limites, apresentam uma mensagem de falha da API.
-
-O detalhe tem o endereço `/datasets/zenodo/<identificador>` e consulta `GET https://zenodo.org/api/records/<identificador>`, mesmo quando aberto diretamente. Um registo inexistente apresenta HTTP 404, um timeout HTTP 504 e uma falha da API HTTP 502. Registos explicitamente identificados pela fonte como outro tipo de recurso não são apresentados como datasets.
-
-Na pesquisa, `static/detail.js` abre um diálogo nativo e pede ao Flask apenas o conteúdo do detalhe. A consulta ao Zenodo continua a acontecer no servidor. O pop-up apresenta carregamento e erros, cancela pedidos pendentes ao fechar e devolve o foco ao título de origem. O conteúdo é partilhado com a página direta através de `_detail_content.html`. Sem JavaScript ou suporte ao diálogo, o título continua a abrir a página de detalhe.
-
-O timeout é de 10 segundos para ligação e leitura, não um prazo global da operação. As descrições e condições de acesso são convertidas em texto; o resumo da pesquisa tem até 300 caracteres, enquanto o detalhe conserva a descrição completa. Os templates mantêm o escape automático do Jinja e nunca aplicam `safe` ao HTML recebido. Não há resultados locais de substituição em caso de falha.
-
-### Representação dos metadados
-
-`models.py` define o modelo comum; `metadata.py` faz a correspondência do Zenodo sem realizar pedidos; `zenodo.py` trata o acesso HTTP e a paginação. `None` representa informação ausente, nula ou de tipo inesperado. Textos e listas explicitamente vazios são conservados; a página de detalhe distingue essas situações. Entradas inválidas dentro de listas são ignoradas.
-
-| Campo comum | Origem no registo Zenodo |
-|---|---|
-| Fonte e identificador | Fonte da integração (`Zenodo`) e `id` |
-| Título e descrição | `metadata.title`, `metadata.description` |
-| Autores | `metadata.creators`: nome, afiliação e ORCID |
-| DOI e destino | `metadata.doi` ou `doi`; `doi_url` ou `links.doi` |
-| Publicação e atualização | `metadata.publication_date`; `updated` ou `modified` |
-| Palavras-chave | `metadata.keywords` |
-| Licença | `metadata.license`: identificador, título e URL, quando fornecidos |
-| Ficheiros | `files`: nome, formato (`mimetype` ou `type`), tamanho e ligação |
-| Acesso | `metadata.access_right`, `access_conditions`, `embargo_date` |
-| Recursos associados | `metadata.related_identifiers`: identificador, relação, tipo e URL explícito |
-
-O formato de um ficheiro não é deduzido da extensão: é assinalado como ausente quando a API não o fornece. Relações, autores e identificadores sem URL explícito são apresentados em texto; não são criadas ligações a partir de nomes ou de identificadores DOI/ORCID isolados. São aceites apenas destinos HTTP(S) válidos, sem credenciais. A ligação original pode ser reconstruída a partir do identificador numérico do registo. Os ficheiros são abertos na fonte, sem download pelo servidor Flask.
-
-Este modelo facilita uma integração futura com outras fontes, mas não representa suporte a uma norma de anotação para IA. OpenAIRE Graph, re3data, comparação, gestão de relações e preparação de dados continuam fora desta etapa.
-
-## Verificar
-
-Os testes automáticos usam `unittest` e respostas simuladas exclusivamente nos testes, sem contactar a API nem exigir dependências adicionais:
+Exemplo PowerShell, antes de iniciar o servidor:
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+New-Item -ItemType Directory -Force -Path .\instance | Out-Null
+$env:DATABASE_PATH = Join-Path (Get-Location) "instance\catalogo.sqlite3"
 ```
 
-Em Linux/macOS, usar `.venv/bin/python -m unittest discover -s tests -v`.
+Usamos variáveis de ambiente para manter a configuração e as credenciais fora do código. Verificámos as consultas públicas sem token. Para conservar os trabalhos ao mudar de instalação, é necessário manter a base de dados e a chave de sessão. As cópias de segurança devem ser feitas com o servidor parado.
 
-Os testes verificam pesquisa, tipo, tamanho e página enviados à API; limite de 20 resultados; navegação sem obter todas as páginas; preservação do contexto; totais exatos, desconhecidos e inferiores; detalhe direto; campos ausentes e vazios; descrições completas e seguras; ligações; registo inexistente; timeout; erros HTTP e respostas inválidas. Estes cenários cobrem a pesquisa e paginação (RF01/RNF07), a consulta dos metadados (RF02), ligações a recursos associados (parte de RF11) e acesso à fonte e ficheiros (parte de RF12).
+## Como utilizar
 
-`tests/test_filters.py` acrescenta a validação de RF03: filtros isolados e combinados num único pedido remoto, intervalos inclusivos e abertos, validação sem pedidos inválidos, conservação na paginação e no detalhe e remoção dos filtros. Em 4 de novembro de 2026, os **53 testes isolados passaram**.
+1. Em **Pesquisa em todas as fontes**, pesquisar um tema, como `iris` ou `climate`. A homepage consulta simultaneamente o Zenodo e o OpenAIRE. Aplicar datas, tipo de ficheiro ou língua e abrir um título para consultar os detalhes em pop-up ou página.
+2. Usar **Adicionar à seleção**. Consultar os datasets guardados em **A minha coleção** e abrir **Comparação** para comparar entre dois e quatro.
+3. Em **Pesquisa de repositórios**, procurar repositórios no re3data e consultar as suas áreas e serviços.
+4. Na página de pesquisa, expandir **Metadados já guardados** para consultar os resultados da base de dados local. Os títulos dessa secção abrem as cópias locais.
+5. Em **Relações**, escolher dois datasets da coleção e registar a ligação. Os formulários permitem editar ou eliminar relações. O painel da coleção mantém também os atalhos de comparação e relações.
+6. No detalhe de um dataset Zenodo, abrir **Análise interna**, escolher um CSV/JSON e usar **Analisar ficheiro**.
+7. Escolher **Preparar para IA** para criar uma cópia de trabalho. Aplicar tratamentos e consultar a pré-visualização.
+8. Guardar finalidade, tarefa e anotações dos campos. Para classificação/regressão, indicar um alvo e pelo menos uma entrada.
+9. Usar **Validar e exportar ZIP**. Reabrir trabalhos em **As minhas preparações para IA**.
 
-Para verificar a seleção com JavaScript num navegador real, existe um verificador sem dependências Python adicionais. Usa Edge/Chrome em modo headless, respostas simuladas apenas no servidor de teste e um perfil temporário isolado da seleção pessoal:
+Testámos o fluxo com o registo Zenodo `1319069`, ficheiro `iris.csv`, e com o registo `15631696`, ficheiro `event_galaxies_MS250610m.json`. A disponibilidade destes ficheiros depende das fontes. No `iris_train.csv` do registo `1404173`, escolher **Sem cabeçalho**.
+
+Incluímos em `examples/` dados sintéticos para os testes e um pacote de preparação exportado, com os respetivos descritores e proveniência.
+
+## Pesquisa e metadados
+
+Unificámos a pesquisa numa única página e num único formulário. Cada pedido consulta em paralelo uma página do Zenodo e uma página do OpenAIRE. Na integração Zenodo, enviamos `type=dataset`, `size=20`, `page` e o termo combinado com as datas de publicação, `filetype` e `language`, quando escolhidos. Cada API interpreta o termo segundo a sua própria sintaxe de pesquisa.
+
+Para o OpenAIRE Graph, usamos `/graph/v3/research-products`, `type=dataset`, `search`, `page`, `pageSize=20`, `fromPublicationDate`, `toPublicationDate` e `language`. Adotámos a API v3 para suportar a filtragem por língua. Normalizamos os campos disponíveis para o mesmo modelo de dados. Mantemos as ligações às instâncias do dataset e assinalamos licenças contraditórias.
+
+Intercalamos os resultados das duas fontes, até 40 registos por página antes da eliminação de duplicados. DOI equivalentes e ligações explícitas ao mesmo registo Zenodo são agrupados **dentro da página**, com preferência pelo registo Zenodo e indicação da outra fonte. Não associamos datasets apenas pelo título. Os totais são apresentados por fonte; não são somados como um total de datasets únicos. Há página seguinte enquanto pelo menos uma API a indicar. Uma falha de uma fonte é apresentada sem ocultar os resultados da outra.
+
+As datas e a língua são aplicadas nas duas APIs antes da paginação. O seletor de língua inclui Português, Inglês, Espanhol, Francês, Alemão, Italiano, Neerlandês, Russo, Chinês, Japonês e Árabe; usamos códigos ISO 639-3, com equivalências para códigos de duas letras. A língua é a declarada nos metadados do dataset, sem deteção automática do conteúdo dos ficheiros. Registos sem língua conhecida ficam excluídos quando se escolhe uma língua.
+
+O filtro **Tipo de ficheiro** aceita extensões, como `csv`, `json`, `parquet` ou `xlsx`. No Zenodo, é aplicado na API antes da paginação. No OpenAIRE, que não disponibiliza esse parâmetro, verificamos os formatos declarados nos metadados de cada página; registos sem formato conhecido ficam excluídos. A navegação continua a permitir consultar as páginas seguintes e o total OpenAIRE é identificado como anterior ao filtro de formato. Não procuramos extensões no título nem descarregamos ficheiros para filtrar. Esta diferença é explicada junto dos filtros. Remover filtros conserva o termo e reinicia a paginação; valores inválidos apresentam HTTP 400 sem consultar as APIs.
+
+A secção **Metadados já guardados** usa a mesma pesquisa para consultar título, descrição, autores, DOI, identificador e palavras-chave na **base de dados local**. Usa SQL parametrizado, palavras combinadas com AND e os mesmos filtros de datas, formato e língua, com paginação própria de 20 registos. As cópias locais são identificadas e a sua consulta não depende de pedidos à fonte. Os metadados antigos sem língua declarada continuam acessíveis sem esse filtro e são atualizados ao voltar a consultar a fonte.
+
+Os endereços antigos `/openaire` e `/catalog` redirecionam para a pesquisa conjunta, conservando o termo e os filtros. A navegação principal inclui **Pesquisa em todas as fontes**, **Pesquisa de repositórios**, **As minhas preparações para IA**, **A minha coleção**, **Comparação** e **Relações**. A coleção tem uma página própria em `/collection`, recuperando os datasets guardados no navegador. Em ecrãs pequenos, os seis acessos ficam num menu expansível; sem JavaScript, mantêm-se visíveis.
+
+No re3data, consultamos o índice 4.0 e recorremos ao índice v1 se o primeiro falhar, indicando essa situação na interface. A pesquisa por nome aplica-se a esse índice, guardado em memória durante 15 minutos e apresentado em páginas de 20. Obtemos os detalhes individualmente no esquema **4.0**. Nos testes de 29 de novembro de 2026, o índice 4.0 devolveu HTTP 500 e verificámos o funcionamento da alternativa v1.
+
+Metadados ausentes são assinalados. Descrições HTML são convertidas em texto; dados das fontes são escapados nos templates e no JavaScript. Erros de rede, timeouts, limites de pedidos e falhas da base de dados têm mensagens próprias.
+
+## Análise interna e comparação
+
+O botão **Análise interna** aparece nos detalhes, incluindo o pop-up. O dropdown lista todos os ficheiros disponibilizados, com formato e tamanho conhecidos. Abrir a página não descarrega conteúdos. Ficheiros não suportados são assinalados; o servidor recusa-os com HTTP 415 antes do download. ZIP, Parquet, Excel, JSON Lines, imagens e outros formatos não são analisados.
+
+CSV: escolha de separador, codificação, cabeçalho e marcadores de ausência. Por defeito, só células vazias ou compostas por espaços contam como ausências; marcadores adicionais ignoram maiúsculas e espaços exteriores. Tipos são inferidos sem converter valores; códigos como `001` conservam-se texto. Decimais com vírgula e datas ambíguas permanecem texto. Cabeçalhos repetidos ou vazios são assinalados, sem fundir colunas. Duplicados usam os valores originais; linhas em branco são ignoradas e contadas.
+
+JSON: tipos nativos e precisão decimal conservados. Uma lista de objetos usa a união das propriedades como campos; um objeto raiz é um único registo. Listas mistas, escalares e objetos vazios usam uma coluna sintética `valor`; lista vazia tem zero registos. Propriedades ausentes e null contam como ausência; `""`, false e 0 são valores presentes. O inventário inclui objetos/listas aninhados, caminhos, tipos, ocorrências, nulos, comprimentos e exemplos. Propriedades repetidas, JSON inválido, NaN/Infinity e Unicode inválido são recusados.
+
+Cada perfil inclui contagens, distintos, duplicados, intervalos numéricos quando aplicáveis e pré-visualização de 10 registos. Exemplos acima de 160 caracteres são abreviados; as estatísticas usam os valores completos. O relatório JSON próprio inclui SHA-256, origem, licença e opções efetivas.
+
+A comparação apresenta metadados de 2 a 4 datasets e os perfis dos CSV/JSON escolhidos nos registos Zenodo. Compara CSV/CSV, JSON/JSON ou CSV/JSON. Campos com nome coincidente ignoram maiúsculas e excluem campos sintéticos; essa coincidência não prova igualdade de significado ou unidades. Alterar ficheiro/opções invalida o perfil anterior. A comparação mista com OpenAIRE mantém os metadados e o acesso às instâncias, sem inventar ficheiros não publicados pelo agregador.
+
+### Limites de leitura
+
+- Ficheiro remoto: **5 MiB**; vista tabular: **50 000 registos e 200 campos**.
+- Texto por célula JSON/CSV: **16 384 caracteres**.
+- JSON: profundidade 32, até 200 000 valores e 2 000 caminhos; números com até 1 000 caracteres e expoente absoluto 10 000.
+- Formulários HTTP: **64 KiB**, separados do limite do download remoto.
+
+O download aceita apenas ficheiros públicos do registo, em URLs HTTPS de ficheiros Zenodo, sem URLs arbitrárias. Valida até três redirecionamentos, tipo de resposta e tamanho real, mesmo se o tamanho declarado estiver incorreto. Timeouts: ligação 5 segundos, leitura 10; orçamento de 20 segundos verificado entre pedidos/blocos. Não é um prazo global rigoroso para uma leitura bloqueada. Um limite excedido gera erro, sem apresentar uma análise parcial como completa.
+
+## Preparação, anotações e exportação
+
+Ao criar uma preparação, a aplicação volta a ler o ficheiro remoto, valida-o e conserva os bytes em SQLite. Cada trabalho guarda origem, licença, opções, operações, anotações e histórico. A análise simples não conserva uma cópia permanente do conteúdo.
+
+As transformações são explícitas: manter colunas, remover registos com alguma ausência nas colunas ativas, preencher ausências de uma coluna com constante, aparar texto e eliminar duplicados nas colunas ativas. Duplicados respeitam os tipos anotados. Há até 20 transformações ativas e 100 ações por preparação; cada navegador pode guardar 30 preparações e eliminá-las individualmente. Desfazer remove a última transformação; repor original retira transformações e anotações dos campos e conserva o histórico e o contexto de utilização.
+
+CSV começa como texto, salvo ausências explicitamente reconhecidas. JSON mantém valores nativos; propriedades ausentes normalizam-se para null na vista de preparação. Cabeçalhos repetidos recebem nomes de exportação únicos; a correspondência original é preservada. Tipos escolhidos pelo utilizador são validados sobre todos os valores. Alterações incompatíveis não são guardadas.
+
+O ZIP contém `data.csv`, `data.json`, `original.csv/json`, `datapackage.json`, `table-schema.json`, `provenance.json` e instruções. A descrição inclui fontes, licença, campos, finalidade/papéis de IA, histórico e hashes. Um marcador de ausência sem colisões mantém a distinção entre texto vazio e null no CSV. Textos são preservados, incluindo os que uma folha de cálculo possa interpretar como fórmulas; importar o CSV como texto ou usar o JSON.
+
+Adotámos as normas e regras de validação descritas em [docs/normas.md](docs/normas.md). Deixámos o significado das colunas, as unidades e a finalidade de treino a cargo do utilizador, em vez de os inferir automaticamente.
+
+## Persistência e identidade do navegador
+
+Guardamos a seleção em `localStorage`, na chave `open-science-datasets.selection.v1`, apenas com fonte, identificador, título e DOI. A seleção persiste até ser limpa pelo utilizador/navegador, sincroniza separadores da mesma origem e comunica falhas de leitura/escrita. Os conteúdos dos ficheiros e as anotações ficam fora deste armazenamento.
+
+Relações e preparações ficam no SQLite, separadas por uma identidade aleatória num cookie assinado, HttpOnly e SameSite=Lax, conservado por até 365 dias com renovação. A mesma identidade permite recuperar os trabalhos após reiniciar a aplicação ou o navegador. Limpar cookies, mudar de origem/perfil ou mudar a chave perde o acesso a essa identidade; não existe recuperação por conta ou sincronização entre dispositivos. O catálogo de metadados públicos é comum à instalação. Eliminar uma preparação remove a linha e a cópia lógica do ficheiro; cópias de segurança SQLite são geridas pelo responsável da instalação.
+
+Protegemos os formulários que alteram dados persistentes com um token CSRF. Os pedidos de inspeção são apenas de leitura. As respostas de análise e preparação usam `Cache-Control: no-store`. Definimos o âmbito do projeto para utilização local académica, sem contas de utilizador ou serviço público de produção.
+
+As preparações verificam a versão do formulário antes de guardar, para impedir que um separador antigo sobrescreva alterações de outro separador.
+
+## Testar
 
 ```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests
 .\.venv\Scripts\python.exe tests/check_browser.py
 ```
 
-No Windows, deteta Edge/Chrome nos locais habituais. Noutros sistemas ou instalações, indicar `--browser /caminho/do/chrome`. Os cenários verificam adição e remoção na lista e no pop-up, recuperação entre carregamentos, página direta, limpeza, ausência de duplicados, sincronização, dados guardados inválidos, falhas de armazenamento e preservação dos filtros. Este verificador não é executado pelo `unittest discover`.
+O segundo comando requer Edge ou Chrome e procura o executável automaticamente. O argumento opcional `--browser` permite indicar outro executável instalado. Nos testes de interface, usamos respostas de API simuladas, SQLite e um perfil de navegador temporários. Os cenários cobrem pesquisa, seleção, filtros, detalhe/pop-up, comparação, CSV/JSON remotos, formatos recusados, catálogo SQL, relações e preparação/exportação.
 
-Em 4 de novembro de 2026, os **10 cenários no Edge passaram**. A recuperação foi verificada entre execuções do navegador com o mesmo perfil temporário; as alterações de outro separador foram reproduzidas com eventos de armazenamento e escrita no mesmo perfil.
+Para verificar a integração com as APIs **reais**, incluímos um teste que requer Internet e usa SQLite temporário:
 
-Para verificar no navegador:
-
-1. Pesquisar `climate`; confirmar até 20 resultados, sem ligação externa ao Zenodo na lista.
-2. Carregar em **Seguinte** e confirmar página 2 com o mesmo termo; usar **Anterior** para regressar.
-3. Na página 2, abrir um título. Confirmar que aparece um pop-up com descrição completa, autores, datas, licença, acesso, ficheiros, recursos associados e **Link**, conforme existam na fonte. Fechar pelo botão ou por **Esc**: a pesquisa deve manter termo, página e posição, com o foco no título.
-4. Abrir o título num novo separador, ou copiar o seu endereço, e remover `?q=...&page=...`: o detalhe continua acessível diretamente, com ligação de regresso à pesquisa.
-5. Pesquisar `zzzxqv987654321inexistente` para testar ausência de correspondências; abrir `/?q=climate&page=abc` para confirmar a normalização para a página 1.
-6. Abrir `/?q=%20%20` e confirmar a indicação para introduzir palavras-chave, sem pedido ao Zenodo.
-7. Confirmar que descrições aparecem como texto. Os cenários de registo inexistente, páginas vazias, timeout e falhas da API são reproduzidos pelos testes automáticos.
-8. Aplicar datas, licença e extensão; navegar para a página seguinte, abrir o detalhe num novo separador e regressar. Confirmar os mesmos filtros. Usar **Remover filtros** e confirmar as palavras-chave e o reinício na página 1.
-9. Adicionar dois datasets à seleção, atualizar a página e realizar outra pesquisa. Confirmar que continuam no painel. Abrir um dos selecionados e removê-lo no pop-up; confirmar a atualização do painel. Remover o outro pelo painel ou limpar a seleção.
-
-A pesquisa real depende da disponibilidade e dos limites de utilização do Zenodo e do acesso à rede do servidor Flask. Os testes isolados não comprovam, por si só, o acesso à API real.
-
-Na consulta real de 28 de outubro de 2026, as páginas 1 e 2 de `climate` devolveram HTTP 200 e 20 datasets cada, com total e ligações de navegação. A consulta individual de um desses registos também devolveu HTTP 200, confirmando os campos usados na normalização. O contrato observado é um objeto de pesquisa com `hits.hits`, `hits.total` e `links`; estes detalhes foram confirmados nas respostas reais, complementando a documentação oficial.
-
-Na etapa anterior, em 28 de outubro de 2026, os 42 testes isolados passaram, incluindo o conteúdo parcial do pop-up e a ausência da ligação externa na pesquisa. Foram também verificados pedidos HTTP ao servidor Flask local com a API real: duas páginas distintas de 20 resultados, detalhe aberto a partir da página 2 com regresso preservado, detalhe direto, página sem resultados e registo inexistente com HTTP 404. O comportamento do pop-up foi verificado adicionalmente no Edge em modo headless, com dados simulados apenas nessa verificação: abertura, conteúdo seguro, foco, fecho, erros de API/rede, cancelamento, reabertura e conservação do endereço da pesquisa.
-
-Em 4 de novembro de 2026, a API real devolveu HTTP 200 para a pesquisa combinada de exemplo acima, com resultados de licença `cc-by-4.0`, datas dentro do intervalo e ficheiros CSV nos registos consultados. Foram também verificados separadamente o intervalo com extremo aberto e o filtro CSV. A aplicação Flask foi verificada com essa API real: páginas 1 e 2 com 20 registos distintos cada e detalhe com HTTP 200, conservando os filtros nas ligações. O campo pesquisável da licença é `license.identifier`, embora a resposta normalizada exponha `metadata.license.id`.
-
-## Estrutura
-
-```text
-open-science-datasets/
-├── app.py                 # Rotas de pesquisa e detalhe
-├── zenodo.py              # Pedidos à API e paginação
-├── filters.py             # Validação e construção dos filtros remotos
-├── models.py              # Representação comum dos metadados
-├── metadata.py            # Normalização do Zenodo e conversão para texto
-├── templates/
-│   ├── index.html         # Pesquisa e navegação entre páginas
-│   ├── detail.html        # Consulta direta dos metadados
-│   ├── _detail_content.html # Conteúdo comum à página e ao pop-up
-│   ├── _selection.html    # Painel da seleção de trabalho
-│   ├── _selection_button.html # Controlo partilhado de seleção
-│   ├── _icons.html        # Ícones SVG comuns
-│   ├── _site_header.html  # Marca e navegação
-│   └── _site_footer.html  # Rodapé comum
-├── static/
-│   ├── style.css          # Estilos da página e do pop-up
-│   ├── detail.js          # Abertura, carregamento e fecho do pop-up
-│   └── selection.js       # Seleção persistente no navegador
-├── docs/
-│   ├── requisitos.md
-│   └── uml/               # Diagrama e documentação dos casos de uso
-├── requirements.txt
-├── tests/
-│   ├── test_search.py      # Pesquisa e paginação
-│   ├── test_detail.py      # Detalhe e normalização
-│   ├── test_filters.py     # Filtros e contexto de pesquisa
-│   ├── check_browser.py    # Verificador RF03/RF04 em Edge/Chrome
-│   └── browser_selection.js # Cenários de interação do verificador
-├── .gitignore
-└── README.md
+```powershell
+.\.venv\Scripts\python.exe tests/check_live.py
 ```
 
-## Documentação
+Na validação de 30 de novembro de 2026, executámos **181 testes Python** e **25 cenários no navegador**, todos com sucesso. Verificámos também a pesquisa conjunta nas APIs reais com filtros, o re3data, a análise do Iris CSV (150 × 5), a preparação/anotação/exportação e a análise JSON (14 registos). Testámos a interface em computador, tablet e telemóvel, incluindo os seis acessos do menu, a coleção, os filtros e a deslocação das tabelas largas dentro dos painéis. Os cenários de navegador usam uma sessão DevTools persistente para evitar reinícios do Edge entre testes.
 
-- [Requisitos do projeto](docs/requisitos.md)
-- [Diagrama UML de casos de uso e instruções de abertura](docs/uml/README.md)
-- [Documentação oficial do Flask](https://flask.palletsprojects.com/en/stable/quickstart/)
+## Arquitetura e artefactos
+
+Organizámos o projeto nos seguintes componentes:
+
+| Componente | Responsabilidade |
+|---|---|
+| `app.py` | Inicialização Flask, pesquisa/detalhe Zenodo e erros comuns |
+| `discovery.py` | Pesquisa paralela, combinação de resultados, duplicados e falhas por fonte |
+| `zenodo.py`, `sources.py`, `repositories.py` | Adaptadores Zenodo, OpenAIRE Graph e re3data |
+| `models.py`, `metadata.py`, `filters.py` | Modelo comum, normalização e filtros |
+| `storage.py`, `catalog.py` | SQLite, pesquisa SQL, identidade, CSRF e relações |
+| `comparison.py`, `inspection.py`, `file_access.py` | Comparação, coordenação da análise e transporte limitado |
+| `profiling.py`, `json_profiling.py` | Análise do conteúdo, sem acesso à rede |
+| `preparation.py`, `workspaces.py` | Transformações, validação normativa, exportação e persistência |
+| `templates/`, `static/` | Interface Jinja/JavaScript/CSS, sem bibliotecas de UI externas |
+| `schemas/` | Cópias locais dos JSON Schemas oficiais |
+| `docs/` | Requisitos, normas, matriz de entrega, UML e BPMN |
+| `tests/`, `examples/` | Testes automatizados, verificação real e exemplos sintéticos |
+
+[Diagramas UML e processo BPMN](docs/uml/README.md). As integrações externas são de leitura; não são publicados ou alterados registos nas fontes. Os ficheiros originais não são modificados.
+
+Documentação oficial das APIs: [Zenodo](https://developers.zenodo.org/#records), [pesquisa Zenodo](https://help.zenodo.org/guides/search/), [OpenAIRE Graph v3](https://graph.openaire.eu/docs/next/apis/graph-api/research-products/filtering/), [re3data](https://www.re3data.org/api/doc/). As consultas remotas dependem da disponibilidade e dos limites desses serviços.

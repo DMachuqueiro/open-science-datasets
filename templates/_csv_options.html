@@ -1,0 +1,15 @@
+<details class="csv-options" data-csv-options {% if selected_kind == 'json' %}hidden{% endif %} {% if profile is defined and not profile %}open{% endif %}>
+    <summary>Opções de leitura do CSV</summary>
+    <div class="csv-options-grid">
+        <label>Separador<select name="delimiter">
+            {% for value, label in [('auto', 'Detetar automaticamente'), ('comma', 'Vírgula (,)'), ('semicolon', 'Ponto e vírgula (;)'), ('tab', 'Tabulação'), ('pipe', 'Barra vertical (|)')] %}
+            <option value="{{ value }}" {% if options.delimiter == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select></label>
+        <label>Codificação<select name="encoding">
+            {% for value, label in [('auto', 'Detetar automaticamente'), ('utf-8-sig', 'UTF-8'), ('utf-16', 'UTF-16 com BOM'), ('cp1252', 'Windows-1252')] %}
+            <option value="{{ value }}" {% if options.encoding == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select></label>
+        <label>Cabeçalho<select name="has_header"><option value="on" {% if options.has_header %}selected{% endif %}>Primeira linha: nomes das colunas</option><option value="off" {% if not options.has_header %}selected{% endif %}>Sem cabeçalho</option></select></label>
+        <label>Marcadores de valores em falta<input name="missing_values" value="{{ options.missing_values|join(', ') }}" maxlength="419" placeholder="Opcional: NA, N/A, null"><span class="form-help">Células vazias contam sempre. Os marcadores adicionais ignoram maiúsculas e espaços exteriores.</span></label>
+    </div>
+</details>

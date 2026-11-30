@@ -1,0 +1,45 @@
+<section class="profile-report" aria-labelledby="profile-heading">
+    <div class="report-heading"><div><p class="eyebrow">OBSERVADO NO CONTEÚDO · FICHEIRO COMPLETO</p><h2 id="profile-heading">{{ profile.file.name }}</h2></div><div class="report-actions"><a class="text-link" href="#inspection-form">Ajustar leitura</a><button type="button" class="secondary" id="download-profile" hidden>Descarregar relatório JSON</button></div></div>
+    <p class="workbench-muted">O perfil descreve este ficheiro, não todos os ficheiros do dataset. As estatísticas não são metadados publicados pelo repositório.</p>
+    {% if profile.format == 'json' %}<p class="analysis-note"><strong>Raiz JSON: {{ profile.root_type }}.</strong> {{ profile.record_description }} Os tipos são nativos; textos não são convertidos em números ou datas. Apenas null e propriedades ausentes contam como valores em falta.</p>{% endif %}
+    {% if profile.warnings %}<div class="analysis-note" role="status"><h3>Confirma antes de continuar</h3><ul>{% for warning in profile.warnings %}<li>{{ warning }}</li>{% endfor %}</ul></div>{% endif %}
+    <dl class="profile-metrics">
+        <div><dt>{{ 'Registos' if profile.format == 'json' else 'Linhas de dados' }}</dt><dd>{{ profile.summary.row_count }}</dd></div>
+        <div><dt>{{ 'Campos da vista tabular' if profile.format == 'json' else 'Colunas' }}</dt><dd>{{ profile.summary.column_count }}</dd></div>
+        <div><dt>Células em falta</dt><dd>{{ profile.summary.missing_cells }} <small>({{ profile.summary.missing_percent }}%)</small></dd></div>
+        <div><dt>{{ 'Registos duplicados' if profile.format == 'json' else 'Linhas duplicadas' }}</dt><dd>{{ profile.summary.duplicate_rows }}</dd></div>
+    </dl>
+    <section class="workbench-panel" aria-labelledby="columns-heading"><h3 id="columns-heading">{{ 'Campos e tipos nativos' if profile.format == 'json' else 'Estrutura das colunas' }}</h3><p class="workbench-muted">Os exemplos são valores reais do ficheiro. Os valores distintos excluem células em falta; o mínimo e o máximo são apresentados apenas para colunas inteiramente numéricas.</p>
+        <div class="table-scroll" role="region" aria-label="Estrutura das colunas, com deslocação horizontal" tabindex="0">
+            <table class="data-table columns-table"><caption class="visually-hidden">Colunas e estatísticas do ficheiro analisado</caption><thead><tr><th scope="col">Posição / coluna</th><th scope="col">{{ 'Tipo nativo observado' if profile.format == 'json' else 'Tipo inferido' }}</th><th scope="col">Em falta</th><th scope="col">Valores distintos</th><th scope="col">Mínimo / máximo</th><th scope="col">Exemplos</th></tr></thead><tbody>
+                {% for column in profile.columns %}<tr><th scope="row"><span class="position-label">{{ column.index }}</span> {{ column.name or 'Chave vazia' }}</th><td><span class="type-badge">{{ column.type_label }}</span></td><td>{{ column.missing_count }} ({{ column.missing_percent }}%){% if profile.format == 'json' %}<span class="form-help">{{ column.absent_count }} ausentes · {{ column.null_count }} nulos</span>{% endif %}</td><td>{{ column.unique_count }}</td><td>{% if column.minimum is not none %}{{ column.minimum }} / {{ column.maximum }}{% else %}Não aplicável{% endif %}</td><td>{% if column.examples %}<ul class="value-examples">{% for value in column.examples %}<li><code>{{ value }}</code></li>{% endfor %}</ul>{% else %}Sem valores não vazios{% endif %}</td></tr>{% endfor %}
+            </tbody></table>
+        </div>
+    </section>
+    {% if profile.format == 'json' %}
+    <section class="workbench-panel" aria-labelledby="json-structure-heading"><h3 id="json-structure-heading">Estrutura JSON completa</h3><p class="workbench-muted">{{ profile.node_count }} valores analisados · profundidade máxima {{ profile.maximum_depth }}. Os caminhos usam propriedades entre aspas e [*] para elementos de listas. As ocorrências contam valores existentes, não propriedades ausentes.</p>
+        <div class="table-scroll" role="region" aria-label="Inventário da estrutura JSON" tabindex="0"><table class="data-table"><thead><tr><th scope="col">Caminho</th><th scope="col">Tipos e contagens</th><th scope="col">Ocorrências / nulos</th><th scope="col">Tamanho de objetos / listas</th><th scope="col">Exemplos</th></tr></thead><tbody>
+        {% for field in profile.structure %}<tr><th scope="row"><code>{{ field.path }}</code></th><td>{{ field.type_labels }}</td><td>{{ field.occurrences }} / {{ field.null_count }}</td><td>{% if field.minimum_length is not none %}{{ field.minimum_length }} a {{ field.maximum_length }} elementos{% else %}Não aplicável{% endif %}</td><td>{% for example in field.examples %}<p><code>{{ example }}</code></p>{% endfor %}</td></tr>{% endfor %}
+        </tbody></table></div>
+    </section>
+    {% endif %}
+    <section class="workbench-panel" aria-labelledby="preview-heading"><h3 id="preview-heading">Pré-visualização dos dados</h3><p class="workbench-muted">Primeiros {{ profile.preview|length }} de {{ profile.summary.row_count }} {{ 'registos' if profile.format == 'json' else 'linhas de dados' }}. Só os exemplos e a pré-visualização abreviam células acima de {{ profile.display_value_limit }} caracteres; as estatísticas usam os valores completos.</p>
+        <div class="table-scroll" role="region" aria-label="Pré-visualização dos dados, com deslocação horizontal" tabindex="0"><table class="data-table preview-table"><caption class="visually-hidden">Primeiras linhas do ficheiro</caption><thead><tr>{% for column in profile.columns %}<th scope="col">{{ column.name }}</th>{% endfor %}</tr></thead><tbody>{% for row in profile.preview %}<tr>{% for value in row %}<td><code>{{ value }}</code></td>{% endfor %}</tr>{% else %}<tr><td colspan="{{ profile.summary.column_count }}">Não existem linhas de dados.</td></tr>{% endfor %}</tbody></table></div>
+    </section>
+    <section class="workbench-panel provenance" aria-labelledby="provenance-heading"><h3 id="provenance-heading">Origem e critérios da análise</h3><dl>
+        <dt>Origem</dt><dd>{% if profile.source.kind == 'zenodo' %}Zenodo · registo {{ profile.source.record_id }}{% if profile.source.doi %} · {{ profile.source.doi }}{% endif %}{% else %}Origem não disponibilizada{% endif %}</dd>
+        <dt>Licença indicada pela fonte</dt><dd>{% if profile.source.license %}{{ profile.source.license.name or profile.source.license.identifier or 'Não disponibilizada.' }}{% else %}Não disponibilizada. Confirma as condições de utilização dos dados.{% endif %}</dd>
+        <dt>Leitura</dt><dd>{% if profile.format == 'json' %}JSON Unicode · tipos nativos · vista de registos da raiz{% else %}{{ profile.encoding }} · separador {{ 'tabulação' if profile.delimiter == '\t' else '“' ~ profile.delimiter ~ '”' }} · {{ 'com cabeçalho' if profile.has_header else 'sem cabeçalho' }}{% endif %}</dd>
+        {% if profile.format == 'json' %}
+        <dt>Valores em falta</dt><dd>null e propriedades ausentes. Texto vazio, zero e false são valores presentes.</dd>
+        <dt>Duplicados</dt><dd>Registos estruturalmente iguais, sem distinguir a ordem das propriedades. Números equivalentes são iguais; booleanos e números são distintos.</dd>
+        {% else %}
+        <dt>Valores em falta</dt><dd>Células vazias ou só com espaços{% if profile.missing_values|length > 1 %}; também {{ profile.missing_values[1:]|join(', ') }} (sem distinguir maiúsculas){% endif %}.</dd>
+        <dt>Duplicados</dt><dd>Repetições após a primeira linha com os mesmos valores, conservando os espaços e os marcadores originais.</dd>
+        <dt>Registos vazios ignorados</dt><dd>{{ profile.blank_records_skipped }}</dd>
+        {% endif %}
+        <dt>Data da análise (UTC)</dt><dd>{{ profile.analyzed_at }}</dd>
+        <dt>SHA-256 do ficheiro recebido</dt><dd><code>{{ profile.file.sha256 }}</code></dd>
+    </dl><p class="workbench-muted">O relatório JSON inclui estes critérios e a origem. É um relatório de inspeção; ainda não é uma descrição anotada segundo uma norma para IA.</p></section>
+</section>
+<script id="inspection-report" type="application/json">{{ profile|tojson }}</script>

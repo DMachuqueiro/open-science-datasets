@@ -1,0 +1,43 @@
+{
+  "fields": [
+    {
+      "name": "amostra_id",
+      "type": "string",
+      "description": "Campo sintetico de demonstracao: amostra_id",
+      "mlRole": "ignore"
+    },
+    {
+      "name": "data",
+      "type": "date",
+      "description": "Campo sintetico de demonstracao: data",
+      "mlRole": "ignore"
+    },
+    {
+      "name": "temperatura_c",
+      "type": "number",
+      "description": "Campo sintetico de demonstracao: temperatura_c",
+      "mlRole": "input"
+    },
+    {
+      "name": "humidade_pct",
+      "type": "integer",
+      "description": "Campo sintetico de demonstracao: humidade_pct",
+      "mlRole": "input"
+    },
+    {
+      "name": "local",
+      "type": "string",
+      "description": "Campo sintetico de demonstracao: local",
+      "mlRole": "input"
+    },
+    {
+      "name": "classe",
+      "type": "string",
+      "description": "Campo sintetico de demonstracao: classe",
+      "mlRole": "target"
+    }
+  ],
+  "missingValues": [
+    "__MISSING__"
+  ]
+}

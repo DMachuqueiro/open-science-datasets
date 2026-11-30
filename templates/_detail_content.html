@@ -6,15 +6,18 @@
         <p role="alert">{{ error }}</p>
         {% else %}
         <h1>{{ dataset.title or 'Título não disponível.' }}</h1>
+        {% if dataset.identifier %}<p><a class="internal-analysis-button" href="{{ url_for('inspection.inspect_dataset' if dataset.source == 'Zenodo' else 'integrations.openaire_inspect', identifier=dataset.identifier, q=query, page=page, **filter_params) }}">Análise interna</a> <a class="text-link" href="{{ url_for('catalog.relations') }}">Relacionar datasets</a></p>{% endif %}
         {% include "_selection_button.html" %}
         <dl>
             <dt>Repositório de origem</dt><dd>{{ value(dataset.source) }}</dd>
             <dt>Identificador do registo</dt><dd>{{ value(dataset.identifier) }}</dd>
-            <dt>Registo original no Zenodo</dt>
-            <dd>{% if dataset.url %}<a href="{{ dataset.url }}" aria-label="Link para o registo original no Zenodo: {{ dataset.title or dataset.identifier or 'dataset' }}">Link</a>{% else %}Não disponibilizado pela fonte.{% endif %}</dd>
+            <dt>Registo original no {{ dataset.source }}</dt>
+            <dd>{% if dataset.url %}<a href="{{ dataset.url }}" aria-label="Link para o registo original no {{ dataset.source }}: {{ dataset.title or dataset.identifier or 'dataset' }}">Link</a>{% else %}Não disponibilizado pela fonte.{% endif %}</dd>
             <dt>DOI</dt><dd>{% if dataset.doi_url %}<a href="{{ dataset.doi_url }}">{{ dataset.doi or dataset.doi_url }}</a>{% else %}{{ value(dataset.doi) }}{% endif %}</dd>
             <dt>Data de publicação</dt><dd>{{ value(dataset.publication_date) }}</dd>
             <dt>Última atualização</dt><dd>{{ value(dataset.updated) }}</dd>
+            <dt>Língua declarada</dt><dd>{% if dataset.languages %}{% for language in dataset.languages %}{{ language_options[language][0] if language in language_options else language }}{% if not loop.last %}, {% endif %}{% endfor %}{% elif dataset.languages is none %}Não disponibilizada pela fonte.{% else %}Campo vazio na fonte.{% endif %}</dd>
+            {% if dataset.formats is not none %}<dt>Formatos declarados</dt><dd>{{ dataset.formats|join(', ') or 'Campo vazio na fonte.' }}</dd>{% endif %}
             <dt>Licença</dt>
             <dd>{% if dataset.license %}
                 {% if dataset.license.url %}<a href="{{ dataset.license.url }}">{{ dataset.license.name or dataset.license.identifier or dataset.license.url }}</a>
@@ -52,6 +55,7 @@
                 {% for file in dataset.files %}<li>
                     {% if file.url %}<a href="{{ file.url }}">{{ file.name or 'Abrir ficheiro na fonte' }}</a>
                     {% else %}{{ value(file.name) }} — Ligação não disponibilizada pela fonte.{% endif %}
+                    {% if file.name and dataset.identifier %}<p class="file-inspection-link"><a href="{{ url_for('inspection.inspect_dataset', identifier=dataset.identifier, file=file.name, q=query, page=page, **filter_params) }}">Analisar este ficheiro</a></p>{% endif %}
                     <dl>
                         <dt>Formato indicado pela fonte</dt><dd>{{ value(file.format) }}</dd>
                         <dt>Tamanho em bytes</dt><dd>{{ value(file.size) }}</dd>
@@ -60,6 +64,7 @@
             </ul>{% elif dataset.files is none %}<p>Ficheiros não disponibilizados pela fonte.</p>
             {% else %}<p>Nenhum ficheiro listado pela fonte.</p>{% endif %}
             <p>A disponibilidade dos ficheiros depende das condições de acesso do repositório.</p>
+            <p>A análise interna suporta apenas CSV e JSON públicos até 5 MiB. Outros formatos são identificados como não suportados.</p>
         </section>
         <section aria-labelledby="related-heading">
             <h2 id="related-heading">Recursos e identificadores associados</h2>

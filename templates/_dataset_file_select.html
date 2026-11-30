@@ -1,0 +1,10 @@
+<label class="input-label">Ficheiro do dataset
+    <select name="file" data-file-picker required>
+        <option value="">Escolher ficheiro</option>
+        {% for file in dataset.files or [] %}
+        <option value="{{ file.name or '' }}" data-format="{{ file.analysis_format or '' }}" {% if not file.name %}disabled{% endif %} {% if file.name and selected_file == file.name %}selected{% endif %}>{{ file.name or 'Nome não disponibilizado' }} — {{ file.analysis_format|upper if file.analysis_format else 'Formato não suportado' }}{% if file.size is not none %} · {{ file.size }} bytes{% endif %}</option>
+        {% endfor %}
+    </select>
+</label>
+{% if not dataset.files %}<p class="form-help">A fonte não lista ficheiros neste dataset.</p>{% endif %}
+<p data-unsupported-file class="form-help" role="status" {% if not unsupported %}hidden{% endif %}>Formato não suportado. A análise interna suporta apenas CSV e JSON.</p>

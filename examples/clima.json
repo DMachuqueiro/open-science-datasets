@@ -1,0 +1,5 @@
+[
+  {"amostra_id": "001", "temperatura_c": 14.2, "estacao": {"local": "Lisboa", "costeira": true}, "etiquetas": ["clima", "normal"]},
+  {"amostra_id": "002", "temperatura_c": null, "estacao": {"local": "Porto", "costeira": true}, "etiquetas": []},
+  {"amostra_id": "003", "estacao": {"local": "Lisboa", "costeira": false}}
+]

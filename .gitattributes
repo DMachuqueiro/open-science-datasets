@@ -1,0 +1,2 @@
+# Preservar os bytes dos exemplos exportados, incluindo os hashes da proveniência.
+examples/preparacao/* -text

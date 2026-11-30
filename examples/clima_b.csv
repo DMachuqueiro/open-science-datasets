@@ -1,0 +1,5 @@
+amostra_id;data;temperatura_c;vento_kmh;estacao
+B01;2026-01-01;14.5;12;costeira
+B02;2026-01-02;15.3;9;costeira
+B03;2026-01-03;NA;18;interior
+B04;2026-01-04;13.0;21;interior

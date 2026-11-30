@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 import requests
 
 from app import app
-from models import DESCRIPTION_LIMIT
+from models import DESCRIPTION_LIMIT, SearchPage
 from zenodo import API_URL, REQUEST_TIMEOUT, search_datasets
 
 
@@ -14,6 +14,9 @@ class SearchTests(unittest.TestCase):
     def setUp(self):
         app.config.update(TESTING=True)
         self.client = app.test_client()
+        other = patch("discovery.search_openaire", return_value=SearchPage())
+        other.start()
+        self.addCleanup(other.stop)
         patcher = patch("zenodo.requests.get")
         self.get = patcher.start()
         self.addCleanup(patcher.stop)

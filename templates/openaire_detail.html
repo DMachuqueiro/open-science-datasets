@@ -1,0 +1,3 @@
+{% extends "workbench.html" %}
+{% block title %}Detalhes OpenAIRE{% endblock %}
+{% block content %}<p class="back-link"><a data-back-to-search href="{{ url_for('index', q=query, page=page, **filter_params) if query else url_for('index') }}">{{ 'Voltar à pesquisa — página ' ~ page if query else 'Pesquisa em todas as fontes' }}</a></p><div class="comparison-workspace"><section class="workbench-panel dataset-detail">{% include "_detail_content.html" %}</section><aside>{% include "_selection.html" %}</aside></div>{% endblock %}
