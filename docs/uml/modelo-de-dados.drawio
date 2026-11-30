@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="modelo-de-dados" name="UML do modelo de persistência — tabelas SQLite">
+    <mxGraphModel dx="1800" dy="1080" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1800" pageHeight="1080">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="UML do modelo de persistência — tabelas SQLite" style="text;html=0;fontSize=28;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="15" width="1720" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="datasets" value="«tabela SQLite»&#10;datasets&#10;────────────────────────&#10;reference: TEXT {PK}&#10;source: TEXT&#10;identifier: TEXT&#10;title: TEXT&#10;search_text: TEXT&#10;published: TEXT [0..1]&#10;license: TEXT [0..1]&#10;formats: TEXT&#10;metadata: TEXT {JSON}&#10;saved_at: TEXT" style="shape=rect;align=left;spacingLeft=18;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="60" y="210" width="480" height="460" as="geometry" />
+        </mxCell>
+        <mxCell id="relations" value="«tabela SQLite»&#10;relations&#10;────────────────────────&#10;id: INTEGER {PK}&#10;owner: TEXT&#10;origin: TEXT {FK}&#10;target: TEXT {FK}&#10;kind: TEXT&#10;description: TEXT" style="shape=rect;align=left;spacingLeft=18;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="720" y="210" width="480" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="workspaces" value="«tabela SQLite»&#10;workspaces&#10;────────────────────────&#10;id: TEXT {PK}&#10;owner: TEXT&#10;title: TEXT&#10;original: BLOB&#10;state: TEXT {JSON}&#10;created_at: TEXT" style="shape=rect;align=left;spacingLeft=18;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="210" width="450" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="constraints" value="«restrições de relations»&#10;UNIQUE(owner, origin, target, kind)&#10;CHECK(origin != target)&#10;As duas chaves estrangeiras referenciam datasets.reference." style="shape=rect;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="620" y="740" width="1090" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" value="«âmbito do catálogo»&#10;Metadados públicos consultados&#10;Originais de ficheiros só em workspaces" style="shape=rect;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="60" y="740" width="480" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" source="datasets" target="relations" value="origem" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.29347826086956524;exitPerimeter=0;entryX=0.0;entryY=0.38571428571428573;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mult-0-left" value="1" style="text;html=0;fontSize=18;align=center;" vertex="1" parent="1">
+          <mxGeometry x="539" y="309" width="40" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="mult-0-right" value="0..*" style="text;html=0;fontSize=18;align=center;" vertex="1" parent="1">
+          <mxGeometry x="675" y="309" width="40" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" source="datasets" target="relations" value="destino" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.532608695652174;exitPerimeter=0;entryX=0.0;entryY=0.7;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mult-1-left" value="1" style="text;html=0;fontSize=18;align=center;" vertex="1" parent="1">
+          <mxGeometry x="539" y="419" width="40" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="mult-1-right" value="0..*" style="text;html=0;fontSize=18;align=center;" vertex="1" parent="1">
+          <mxGeometry x="675" y="419" width="40" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="owner identifica o navegador; não existe tabela de contas. state guarda origem, operações, anotações e histórico.&#10;workspaces não possui chave estrangeira para datasets; a informação da fonte fica no JSON do estado." style="text;html=0;whiteSpace=wrap;fontSize=19;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="980" width="1720" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

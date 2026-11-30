@@ -1,43 +1,39 @@
 @startuml
-title Open Science Datasets — componentes implementados
+title UML de componentes — arquitetura implementada
 skinparam componentStyle uml2
-actor Utilizador
-component "Interface\nJinja / CSS / JavaScript" as UI
-component "Rotas Flask\napp / integrations / catalog\ncomparison / inspection / workspaces" as Routes
-component "Modelo e normalização\nmodels / metadata / filters" as Model
-component "Pesquisa conjunta\ndiscovery" as Discovery
-component "Adaptadores de fontes\nzenodo / sources / repositories" as APIs
-component "Transporte validado\nfile_access" as Download
-component "Análise pura\nprofiling / json_profiling" as Profile
-component "Preparação e exportação\npreparation" as Prepare
-component "Persistência / sessão / CSRF\nstorage" as Store
-database "SQLite\nmetadados / relações / preparações\noriginal / operações / anotações" as DB
-cloud "Zenodo API + ficheiros" as Zenodo
-cloud "OpenAIRE Graph API v3" as OA
-cloud "re3data API" as Re3
-artifact "JSON Schemas oficiais\nFrictionless v1" as Schemas
-artifact "ZIP exportado\ndados / descritores / proveniência / original" as ZIP
-Utilizador --> UI
-UI --> Routes : HTTP GET / POST
-Routes --> APIs : metadados
-Routes --> Discovery : pesquisa unificada
-Discovery --> APIs : Zenodo e OpenAIRE em paralelo
-APIs --> Model
-APIs --> Zenodo
-APIs --> OA
-APIs --> Re3
-Routes --> Download : apenas após pedido
-Download --> Zenodo : HTTPS limitado
-Routes --> Profile : bytes CSV / JSON
-Routes --> Prepare : operações / anotações
-Prepare --> Profile : leitura validada
-Prepare --> Schemas : validação local
-Prepare --> ZIP
-Routes --> Store : SQL parametrizado
-Store --> DB
-note bottom of Store
-  Catálogo público comum à instalação.
-  Relações e preparações por identidade do navegador.
-  Seleção em localStorage; sem upload local.
+skinparam shadowing false
+component "Interface web\ntemplates Jinja / CSS / JavaScript" as ui
+artifact "«armazenamento no navegador»\nlocalStorage — seleção da coleção" as selection
+component "Rotas Flask\napp / catalog / integrations\ncomparison / inspection / workspaces" as routes
+component "Modelo comum e normalização\nmodels / metadata / filters" as model
+component "Pesquisa conjunta em paralelo\ndiscovery" as discovery
+component "Transporte de ficheiros validado\nfile_access — HTTPS, acesso e limites" as download
+component "Análise CSV / JSON\nprofiling / json_profiling" as profile
+component "Adaptadores das fontes\nzenodo / sources / repositories\nre3data: detalhes 4.0; índice 4.0 / v1" as adapters
+component "Persistência, sessão e CSRF\nstorage — SQL parametrizado" as storage
+component "Tratamentos, anotações e exportação\npreparation — jsonschema" as prepare
+artifact "«serviços externos»\nZenodo / OpenAIRE Graph v3 / re3data" as apis
+database "«base de dados SQLite»\ndatasets / relations / workspaces\noriginal BLOB; estado e histórico JSON" as db
+artifact "«artefactos»\nJSON Schemas\nFrictionless v1" as schemas
+artifact "«artefacto»\nZIP exportado\nDados / original\nDescritores / origem" as zip
+ui ..> selection : ler / guardar
+ui ..> routes : HTTP GET / POST
+routes ..> model
+routes ..> discovery : pesquisa
+routes ..> download : ficheiro remoto
+routes ..> profile : analisar bytes
+routes ..> prepare : preparar
+routes ..> storage : consultar / guardar
+discovery ..> adapters
+adapters ..> apis : APIs HTTP
+adapters ..> model
+download ..> apis : HTTPS: só ficheiros Zenodo
+storage ..> db : SQL / transações
+prepare ..> profile : leitura validada
+prepare ..> schemas : validar
+prepare ..> zip : exportar
+note bottom of storage
+Catálogo comum; relações e preparações por identidade do navegador.
+Seleção em localStorage; sem upload de ficheiros locais.
 end note
 @enduml

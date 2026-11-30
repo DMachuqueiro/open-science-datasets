@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="componentes" name="UML de componentes — arquitetura implementada">
+    <mxGraphModel dx="1800" dy="1470" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1800" pageHeight="1470">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="UML de componentes — arquitetura implementada" style="text;html=0;fontSize=28;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="15" width="1720" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" value="Interface web&#10;templates Jinja / CSS / JavaScript" style="shape=component;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="620" y="150" width="560" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="selection" value="«armazenamento no navegador»&#10;localStorage — seleção da coleção" style="shape=rect;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="60" y="150" width="430" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="routes" value="Rotas Flask&#10;app / catalog / integrations&#10;comparison / inspection / workspaces" style="shape=component;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="620" y="380" width="560" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="model" value="Modelo comum e normalização&#10;models / metadata / filters" style="shape=component;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="60" y="380" width="430" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="discovery" value="Pesquisa conjunta em paralelo&#10;discovery" style="shape=component;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="60" y="610" width="430" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="download" value="Transporte de ficheiros validado&#10;file_access — HTTPS, acesso e limites" style="shape=component;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="620" y="610" width="560" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="profile" value="Análise CSV / JSON&#10;profiling / json_profiling" style="shape=component;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="610" width="460" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="adapters" value="Adaptadores das fontes&#10;zenodo / sources / repositories&#10;re3data: detalhes 4.0; índice 4.0 / v1" style="shape=component;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="60" y="860" width="430" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" value="Persistência, sessão e CSRF&#10;storage — SQL parametrizado" style="shape=component;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="620" y="860" width="560" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="prepare" value="Tratamentos, anotações e exportação&#10;preparation — jsonschema" style="shape=component;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="860" width="460" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="apis" value="«serviços externos»&#10;Zenodo / OpenAIRE Graph v3 / re3data" style="shape=rect;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1150" width="430" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="«base de dados SQLite»&#10;datasets / relations / workspaces&#10;original BLOB; estado e histórico JSON" style="shape=rect;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="620" y="1150" width="560" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="schemas" value="«artefactos»&#10;JSON Schemas&#10;Frictionless v1" style="shape=rect;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="1100" width="220" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="zip" value="«artefacto»&#10;ZIP exportado&#10;Dados / original&#10;Descritores / origem" style="shape=rect;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="1100" width="220" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" source="ui" target="selection" value="ler / guardar" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" source="ui" target="routes" value="HTTP GET / POST" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" source="routes" target="model" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.0;exitY=0.48;exitPerimeter=0;entryX=1.0;entryY=0.48;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" source="routes" target="discovery" value="pesquisa" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.05357142857142857;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="550" />
+              <mxPoint x="275" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" source="routes" target="download" value="ficheiro remoto" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" source="routes" target="profile" value="analisar bytes" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=1.0;exitY=0.32;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1490" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" source="routes" target="prepare" value="preparar" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=1.0;exitY=0.8;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1770" y="480" />
+              <mxPoint x="1770" y="915" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" source="routes" target="storage" value="consultar / guardar" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.625;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="505" />
+              <mxPoint x="1210" y="800" />
+              <mxPoint x="900" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" source="discovery" target="adapters" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-9" source="adapters" target="apis" value="APIs HTTP" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-10" source="adapters" target="model" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.48;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="25" y="935" />
+              <mxPoint x="25" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-11" source="download" target="apis" value="HTTPS: só ficheiros Zenodo" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=1.0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="535" y="665" />
+              <mxPoint x="535" y="1320" />
+              <mxPoint x="275" y="1320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-12" source="storage" target="db" value="SQL / transações" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-13" source="prepare" target="profile" value="leitura validada" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.5;exitY=0.0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-14" source="prepare" target="schemas" value="validar" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.2391304347826087;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-15" source="prepare" target="zip" value="exportar" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.7608695652173914;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Setas tracejadas: dependências de utilização; as rotas coordenam a passagem dos dados.&#10;Catálogo comum à instalação; preparações e relações por identidade assinada do navegador." style="text;html=0;whiteSpace=wrap;fontSize=19;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1370" width="1720" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

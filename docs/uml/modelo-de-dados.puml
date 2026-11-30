@@ -1,0 +1,43 @@
+@startuml
+title UML do modelo de persistência — tabelas SQLite
+hide methods
+skinparam classAttributeIconSize 0
+class datasets <<tabela SQLite>> {
+  reference: TEXT {PK}
+  source: TEXT
+  identifier: TEXT
+  title: TEXT
+  search_text: TEXT
+  published: TEXT [0..1]
+  license: TEXT [0..1]
+  formats: TEXT
+  metadata: TEXT {JSON}
+  saved_at: TEXT
+}
+class relations <<tabela SQLite>> {
+  id: INTEGER {PK}
+  owner: TEXT
+  origin: TEXT {FK}
+  target: TEXT {FK}
+  kind: TEXT
+  description: TEXT
+}
+class workspaces <<tabela SQLite>> {
+  id: TEXT {PK}
+  owner: TEXT
+  title: TEXT
+  original: BLOB
+  state: TEXT {JSON}
+  created_at: TEXT
+}
+datasets "1" -- "0..*" relations : origem (origin)
+datasets "1" -- "0..*" relations : destino (target)
+note bottom of relations
+UNIQUE(owner, origin, target, kind)
+CHECK(origin != target)
+end note
+note bottom of workspaces
+Sem FK para datasets; a origem é conservada em state.
+owner é uma identidade do navegador, sem contas.
+end note
+@enduml

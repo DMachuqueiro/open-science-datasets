@@ -1,75 +1,164 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" compressed="false">
-  <diagram id="casos-de-uso" name="Casos de uso">
-    <mxGraphModel dx="1000" dy="1240" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1240" math="0" shadow="0">
+  <diagram id="casos-de-uso-descoberta" name="Casos de uso — descoberta e avaliação">
+    <mxGraphModel dx="1650" dy="1450" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1650" pageHeight="1450">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="sistema" value="Open Science Datasets" style="rounded=0;whiteSpace=wrap;html=0;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;align=center;spacingTop=15;fontSize=20;fontStyle=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="310" y="30" width="430" height="1120" as="geometry" />
+        <mxCell id="title" value="Casos de uso — descoberta e avaliação" style="text;html=0;fontSize=28;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="15" width="1570" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="associacao-rf01" style="edgeStyle=none;html=0;rounded=0;startArrow=none;endArrow=none;strokeColor=#000000;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="utilizador" target="rf01">
+        <mxCell id="boundary" value="Open Science Datasets" style="shape=rect;verticalAlign=top;spacingTop=15;fillColor=#fafcff;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="350" y="130" width="930" height="1180" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="Utilizador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="110" y="670" width="85" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="uc0" value="Pesquisar em todas as fontes&#10;RF01 / RF09" style="ellipse;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="530" y="210" width="570" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc1" value="Filtrar por datas, formato e língua declarada&#10;RF03" style="ellipse;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="530" y="340" width="570" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc2" value="Consultar metadados e recursos associados&#10;RF02 / RF11 / RF12" style="ellipse;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="530" y="470" width="570" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc3" value="Gerir a minha coleção&#10;RF04" style="ellipse;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="530" y="600" width="570" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc4" value="Comparar metadados e perfis dos ficheiros&#10;RF05" style="ellipse;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="530" y="730" width="570" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc5" value="Criar, consultar, editar e eliminar relações&#10;RF06" style="ellipse;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="530" y="860" width="570" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc6" value="Pesquisar os metadados guardados&#10;RF18" style="ellipse;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="530" y="990" width="570" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc7" value="Pesquisar e consultar repositórios&#10;RF10" style="ellipse;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="530" y="1120" width="570" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="zenodo" value="API Zenodo" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="310" width="85" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="oa" value="API OpenAIRE" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="630" width="85" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="re3" value="API re3data" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="1040" width="85" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" source="user" target="uc0" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="associacao-rf02" style="edgeStyle=none;html=0;rounded=0;startArrow=none;endArrow=none;strokeColor=#000000;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="utilizador" target="rf02">
+        <mxCell id="edge-1" source="user" target="uc1" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="associacao-rf03" style="edgeStyle=none;html=0;rounded=0;startArrow=none;endArrow=none;strokeColor=#000000;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="utilizador" target="rf03">
+        <mxCell id="edge-2" source="user" target="uc2" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="associacao-rf04" style="edgeStyle=none;html=0;rounded=0;startArrow=none;endArrow=none;strokeColor=#000000;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="utilizador" target="rf04">
+        <mxCell id="edge-3" source="user" target="uc3" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="associacao-rf05" style="edgeStyle=none;html=0;rounded=0;startArrow=none;endArrow=none;strokeColor=#000000;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="utilizador" target="rf05">
+        <mxCell id="edge-4" source="user" target="uc4" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="associacao-rf06" style="edgeStyle=none;html=0;rounded=0;startArrow=none;endArrow=none;strokeColor=#000000;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="utilizador" target="rf06">
+        <mxCell id="edge-5" source="user" target="uc5" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="associacao-rf07" style="edgeStyle=none;html=0;rounded=0;startArrow=none;endArrow=none;strokeColor=#000000;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="utilizador" target="rf07">
+        <mxCell id="edge-6" source="user" target="uc6" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="associacao-rf08" style="edgeStyle=none;html=0;rounded=0;startArrow=none;endArrow=none;strokeColor=#000000;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="utilizador" target="rf08">
+        <mxCell id="edge-7" source="user" target="uc7" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="associacao-rf17" style="edgeStyle=none;html=0;rounded=0;startArrow=none;endArrow=none;strokeColor=#000000;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="utilizador" target="rf17">
+        <mxCell id="edge-8" source="uc0" target="zenodo" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="utilizador" value="Utilizador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=0;outlineConnect=0;fontSize=16;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="100" y="470" width="50" height="100" as="geometry" />
-        </mxCell>
-        <mxCell id="rf01" value="pesquisar datasets" style="ellipse;whiteSpace=wrap;html=0;fontSize=16;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="sistema">
-          <mxGeometry x="80" y="70" width="270" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="rf02" value="consultar metadados" style="ellipse;whiteSpace=wrap;html=0;fontSize=16;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="sistema">
-          <mxGeometry x="80" y="175" width="270" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="rf03" value="filtrar resultados" style="ellipse;whiteSpace=wrap;html=0;fontSize=16;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="sistema">
-          <mxGeometry x="80" y="280" width="270" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="rf04" value="selecionar datasets" style="ellipse;whiteSpace=wrap;html=0;fontSize=16;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="sistema">
-          <mxGeometry x="80" y="385" width="270" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="rf05" value="comparar datasets" style="ellipse;whiteSpace=wrap;html=0;fontSize=16;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="sistema">
-          <mxGeometry x="80" y="490" width="270" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="rf06" value="relacionar datasets" style="ellipse;whiteSpace=wrap;html=0;fontSize=16;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="sistema">
-          <mxGeometry x="80" y="595" width="270" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="rf07" value="preparar dados para IA" style="ellipse;whiteSpace=wrap;html=0;fontSize=16;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="sistema">
-          <mxGeometry x="80" y="700" width="270" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="rf08" value="exportar resultados" style="ellipse;whiteSpace=wrap;html=0;fontSize=16;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="sistema">
-          <mxGeometry x="80" y="805" width="270" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="rf17" value="inspecionar conteúdo dos ficheiros" style="ellipse;whiteSpace=wrap;html=0;fontSize=16;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="sistema">
-          <mxGeometry x="80" y="910" width="270" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="rf18" value="pesquisar na base de dados" style="ellipse;whiteSpace=wrap;html=0;fontSize=16;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="sistema">
-          <mxGeometry x="80" y="1015" width="270" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="associacao-rf18" style="edgeStyle=none;html=0;rounded=0;startArrow=none;endArrow=none;strokeColor=#000000;" edge="1" parent="1" source="utilizador" target="rf18">
+        <mxCell id="edge-9" source="uc2" target="zenodo" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-10" source="uc0" target="oa" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-11" source="uc2" target="oa" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-12" source="uc7" target="re3" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="A pesquisa reúne Zenodo e OpenAIRE; os metadados guardados são consultados no SQLite.&#10;A coleção reside no navegador; as relações locais são anotações do utilizador." style="text;html=0;whiteSpace=wrap;fontSize=19;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1350" width="1570" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="casos-de-uso-preparacao" name="Casos de uso — análise e preparação para IA">
+    <mxGraphModel dx="1650" dy="1330" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1650" pageHeight="1330">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Casos de uso — análise e preparação para IA" style="text;html=0;fontSize=28;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="15" width="1570" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" value="Open Science Datasets" style="shape=rect;verticalAlign=top;spacingTop=15;fillColor=#fafcff;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="350" y="130" width="930" height="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="Utilizador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="110" y="580" width="85" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="uc0" value="Escolher e analisar um ficheiro CSV/JSON&#10;RF13 / RF17" style="ellipse;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="530" y="210" width="570" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc1" value="Criar, reabrir e eliminar preparações&#10;RF07 / RF16" style="ellipse;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="530" y="340" width="570" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc2" value="Selecionar colunas e tratar os dados&#10;RF07" style="ellipse;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="530" y="470" width="570" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc3" value="Anotar finalidade, tarefa, tipos e papéis&#10;RF14" style="ellipse;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="530" y="600" width="570" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc4" value="Consultar histórico, desfazer e repor original&#10;RF16" style="ellipse;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="530" y="730" width="570" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc5" value="Validar dados e descritores Frictionless v1&#10;RF15" style="ellipse;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="530" y="860" width="570" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc6" value="Exportar dados, original e proveniência&#10;RF08" style="ellipse;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="530" y="990" width="570" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="zenodo" value="API / ficheiros&#10;Zenodo" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=0;fontSize=20;strokeWidth=2;strokeColor=#243b60;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="270" width="85" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" source="user" target="uc0" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" source="user" target="uc1" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" source="user" target="uc2" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" source="user" target="uc3" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" source="user" target="uc4" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" source="user" target="uc6" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-6" source="uc0" target="zenodo" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-7" source="uc1" target="zenodo" value="" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=none;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-8" source="uc6" target="uc5" value="«include»" style="edgeStyle=none;html=0;rounded=0;fontSize=17;strokeColor=#243b60;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.5;exitY=0.0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="A análise e preparação aceitam apenas CSV/JSON públicos do Zenodo; não existe upload local.&#10;O perfil dos ficheiros é opcional na comparação. A exportação exige validação bem-sucedida." style="text;html=0;whiteSpace=wrap;fontSize=19;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1230" width="1570" height="90" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

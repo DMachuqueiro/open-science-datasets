@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1650" height="1450" viewBox="0 0 1650 1450">
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#243b60" stroke-width="2"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="825.0" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#243b60">Casos de uso — descoberta e avaliação</text>
+<rect x="350" y="130" width="930" height="1180" fill="#fafcff" stroke="#243b60" stroke-width="2"/>
+<text x="815.0" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#243b60">Open Science Datasets</text>
+<line x1="195.0" y1="735.0" x2="530.0" y2="255.0" stroke="#243b60" stroke-width="1.7"/>
+<line x1="195.0" y1="735.0" x2="530.0" y2="385.0" stroke="#243b60" stroke-width="1.7"/>
+<line x1="195.0" y1="735.0" x2="530.0" y2="515.0" stroke="#243b60" stroke-width="1.7"/>
+<line x1="195.0" y1="735.0" x2="530.0" y2="645.0" stroke="#243b60" stroke-width="1.7"/>
+<line x1="195.0" y1="735.0" x2="530.0" y2="775.0" stroke="#243b60" stroke-width="1.7"/>
+<line x1="195.0" y1="735.0" x2="530.0" y2="905.0" stroke="#243b60" stroke-width="1.7"/>
+<line x1="195.0" y1="735.0" x2="530.0" y2="1035.0" stroke="#243b60" stroke-width="1.7"/>
+<line x1="195.0" y1="735.0" x2="530.0" y2="1165.0" stroke="#243b60" stroke-width="1.7"/>
+<line x1="1100.0" y1="255.0" x2="1440.0" y2="375.0" stroke="#243b60" stroke-width="1.7"/>
+<line x1="1100.0" y1="515.0" x2="1440.0" y2="375.0" stroke="#243b60" stroke-width="1.7"/>
+<line x1="1100.0" y1="255.0" x2="1440.0" y2="695.0" stroke="#243b60" stroke-width="1.7"/>
+<line x1="1100.0" y1="515.0" x2="1440.0" y2="695.0" stroke="#243b60" stroke-width="1.7"/>
+<line x1="1100.0" y1="1165.0" x2="1440.0" y2="1105.0" stroke="#243b60" stroke-width="1.7"/>
+<g stroke="#243b60" stroke-width="2.4" fill="none"><circle cx="152.5" cy="690" r="18"/><path d="M152.5 708 V758 M115 728 H190 M152.5 758 L122 795 M152.5 758 L183 795"/></g>
+<text x="152.5" y="825" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#243b60">Utilizador</text>
+<ellipse cx="815.0" cy="255.0" rx="285.0" ry="45.0" fill="white" stroke="#243b60" stroke-width="2"/>
+<text x="815.0" y="248.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243b60">Pesquisar em todas as fontes</text>
+<text x="815.0" y="276.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243b60">RF01 / RF09</text>
+<ellipse cx="815.0" cy="385.0" rx="285.0" ry="45.0" fill="white" stroke="#243b60" stroke-width="2"/>
+<text x="815.0" y="378.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243b60">Filtrar por datas, formato e língua declarada</text>
+<text x="815.0" y="406.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243b60">RF03</text>
+<ellipse cx="815.0" cy="515.0" rx="285.0" ry="45.0" fill="white" stroke="#243b60" stroke-width="2"/>
+<text x="815.0" y="508.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243b60">Consultar metadados e recursos associados</text>
+<text x="815.0" y="536.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243b60">RF02 / RF11 / RF12</text>
+<ellipse cx="815.0" cy="645.0" rx="285.0" ry="45.0" fill="white" stroke="#243b60" stroke-width="2"/>
+<text x="815.0" y="638.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243b60">Gerir a minha coleção</text>
+<text x="815.0" y="666.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243b60">RF04</text>
+<ellipse cx="815.0" cy="775.0" rx="285.0" ry="45.0" fill="white" stroke="#243b60" stroke-width="2"/>
+<text x="815.0" y="768.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243b60">Comparar metadados e perfis dos ficheiros</text>
+<text x="815.0" y="796.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243b60">RF05</text>
+<ellipse cx="815.0" cy="905.0" rx="285.0" ry="45.0" fill="white" stroke="#243b60" stroke-width="2"/>
+<text x="815.0" y="898.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243b60">Criar, consultar, editar e eliminar relações</text>
+<text x="815.0" y="926.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243b60">RF06</text>
+<ellipse cx="815.0" cy="1035.0" rx="285.0" ry="45.0" fill="white" stroke="#243b60" stroke-width="2"/>
+<text x="815.0" y="1028.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243b60">Pesquisar os metadados guardados</text>
+<text x="815.0" y="1056.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243b60">RF18</text>
+<ellipse cx="815.0" cy="1165.0" rx="285.0" ry="45.0" fill="white" stroke="#243b60" stroke-width="2"/>
+<text x="815.0" y="1158.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243b60">Pesquisar e consultar repositórios</text>
+<text x="815.0" y="1186.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243b60">RF10</text>
+<g stroke="#243b60" stroke-width="2.4" fill="none"><circle cx="1482.5" cy="330" r="18"/><path d="M1482.5 348 V398 M1445 368 H1520 M1482.5 398 L1452 435 M1482.5 398 L1513 435"/></g>
+<text x="1482.5" y="465" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#243b60">API Zenodo</text>
+<g stroke="#243b60" stroke-width="2.4" fill="none"><circle cx="1482.5" cy="650" r="18"/><path d="M1482.5 668 V718 M1445 688 H1520 M1482.5 718 L1452 755 M1482.5 718 L1513 755"/></g>
+<text x="1482.5" y="785" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#243b60">API OpenAIRE</text>
+<g stroke="#243b60" stroke-width="2.4" fill="none"><circle cx="1482.5" cy="1060" r="18"/><path d="M1482.5 1078 V1128 M1445 1098 H1520 M1482.5 1128 L1452 1165 M1482.5 1128 L1513 1165"/></g>
+<text x="1482.5" y="1195" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#243b60">API re3data</text>
+<text x="825.0" y="1385" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#243b60">A pesquisa reúne Zenodo e OpenAIRE; os metadados guardados são consultados no SQLite.</text>
+<text x="825.0" y="1412" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#243b60">A coleção reside no navegador; as relações locais são anotações do utilizador.</text>
+</svg>

@@ -1,0 +1,58 @@
+@startuml casos-de-uso-descoberta
+left to right direction
+skinparam shadowing false
+title Casos de uso — descoberta e avaliação
+actor Utilizador as User
+rectangle "Open Science Datasets" {
+  usecase "Pesquisar em todas as fontes\nRF01 / RF09" as UC0
+  usecase "Filtrar por datas, formato e língua declarada\nRF03" as UC1
+  usecase "Consultar metadados e recursos associados\nRF02 / RF11 / RF12" as UC2
+  usecase "Gerir a minha coleção\nRF04" as UC3
+  usecase "Comparar metadados e perfis dos ficheiros\nRF05" as UC4
+  usecase "Criar, consultar, editar e eliminar relações\nRF06" as UC5
+  usecase "Pesquisar os metadados guardados\nRF18" as UC6
+  usecase "Pesquisar e consultar repositórios\nRF10" as UC7
+}
+User -- UC0
+User -- UC1
+User -- UC2
+User -- UC3
+User -- UC4
+User -- UC5
+User -- UC6
+User -- UC7
+actor "API Zenodo" as Z
+actor "API OpenAIRE" as O
+actor "API re3data" as R
+UC0 -- Z
+UC0 -- O
+UC2 -- Z
+UC2 -- O
+UC7 -- R
+@enduml
+
+@startuml casos-de-uso-preparacao
+left to right direction
+skinparam shadowing false
+title Casos de uso — análise e preparação para IA
+actor Utilizador as User
+rectangle "Open Science Datasets" {
+  usecase "Escolher e analisar um ficheiro CSV/JSON\nRF13 / RF17" as UC0
+  usecase "Criar, reabrir e eliminar preparações\nRF07 / RF16" as UC1
+  usecase "Selecionar colunas e tratar os dados\nRF07" as UC2
+  usecase "Anotar finalidade, tarefa, tipos e papéis\nRF14" as UC3
+  usecase "Consultar histórico, desfazer e repor original\nRF16" as UC4
+  usecase "Validar dados e descritores Frictionless v1\nRF15" as UC5
+  usecase "Exportar dados, original e proveniência\nRF08" as UC6
+}
+User -- UC0
+User -- UC1
+User -- UC2
+User -- UC3
+User -- UC4
+User -- UC6
+actor "API / ficheiros Zenodo" as Z
+UC0 -- Z
+UC1 -- Z
+UC6 ..> UC5 : <<include>>
+@enduml
