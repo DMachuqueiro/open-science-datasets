@@ -7,6 +7,7 @@
     const count = document.getElementById("selection-count");
     const empty = document.getElementById("selection-empty");
     const clearButton = document.getElementById("selection-clear");
+    const compareButton = document.getElementById("selection-compare");
     const status = document.getElementById("selection-status");
     const error = document.getElementById("selection-error");
     let selected = [];
@@ -17,9 +18,9 @@
     }
 
     function validItem(item) {
-        return item && item.source === "Zenodo" &&
+        return item && ["Zenodo", "OpenAIRE"].includes(item.source) &&
             typeof item.identifier === "string" &&
-            /^[0-9]{1,20}$/.test(item.identifier) && /[1-9]/.test(item.identifier) &&
+            (item.source === "Zenodo" ? /^[0-9]{1,20}$/.test(item.identifier) && /[1-9]/.test(item.identifier) : /^[A-Za-z0-9_.:-]{1,200}$/.test(item.identifier)) &&
             typeof item.title === "string" && typeof item.doi === "string";
     }
 
@@ -91,11 +92,12 @@
         count.textContent = readable ? `(${selected.length})` : "";
         empty.hidden = !readable || selected.length > 0;
         clearButton.hidden = readable && selected.length === 0;
+        if (compareButton) compareButton.disabled = !readable || selected.length < 2;
         const items = selected.map((item) => {
             const row = document.createElement("li");
             const details = document.createElement("div");
             const link = document.createElement("a");
-            link.href = `/datasets/zenodo/${encodeURIComponent(item.identifier)}${window.location.search}`;
+            link.href = `/datasets/${item.source === "Zenodo" ? "zenodo" : "openaire"}/${encodeURIComponent(item.identifier)}${window.location.search}`;
             link.textContent = item.title || `Dataset ${item.identifier}`;
             if (document.getElementById("dataset-dialog")) {
                 link.dataset.datasetDetail = "";
@@ -117,7 +119,24 @@
         });
         list.replaceChildren(...items);
         syncButtons();
+        announceSelection();
     }
+
+    function announceSelection() {
+        document.dispatchEvent(new CustomEvent("dataset-selection-changed", {
+            detail: {items: selected.map((item) => ({...item})), readable},
+        }));
+    }
+
+    document.addEventListener("dataset-selection-request", announceSelection);
+    compareButton?.addEventListener("click", () => {
+        readSelection();
+        render();
+        if (!readable || selected.length < 2) return;
+        const url = new URL(compareButton.dataset.url, location.origin);
+        if (selected.length <= 4) selected.forEach((item) => url.searchParams.append("id", item.source === "Zenodo" ? item.identifier : "openaire:" + item.identifier));
+        location.assign(url);
+    });
 
     document.addEventListener("click", (event) => {
         const toggle = event.target.closest("[data-selection-toggle]");

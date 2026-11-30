@@ -1,0 +1,170 @@
+{
+  "source": {
+    "kind": "synthetic-example",
+    "repository": null,
+    "record_id": "clima-a",
+    "title": "Clima - exemplo sintetico de preparacao",
+    "record_url": "https://example.org/datasets/clima-a",
+    "doi": null,
+    "license": null,
+    "file_url": null
+  },
+  "sourceFilename": "clima_a.csv",
+  "originalSha256": "62a46b2e83e18e9a0ffa84fe78e96992037bdc4a694e6ccd96f71c6de39cd2d4",
+  "preparedSha256": "403e2ff8ebec02e56b47326ee603c32fa9fbc3a1ea20812826b8f064b817a8f2",
+  "readingOptions": {
+    "delimiter": "auto",
+    "encoding": "auto",
+    "has_header": true,
+    "missing_values": []
+  },
+  "normalization": "CSV: marcadores de ausência tornam-se null; JSON: propriedades ausentes tornam-se null na vista tabular. Objetos/listas mantidos em células JSON.",
+  "operations": [
+    {
+      "kind": "deduplicate",
+      "types": {
+        "c0": "string",
+        "c1": "string",
+        "c2": "string",
+        "c3": "string",
+        "c4": "string",
+        "c5": "string"
+      }
+    },
+    {
+      "kind": "fill",
+      "column": "c2",
+      "value": "13.5"
+    }
+  ],
+  "history": [
+    {
+      "kind": "deduplicate",
+      "types": {
+        "c0": "string",
+        "c1": "string",
+        "c2": "string",
+        "c3": "string",
+        "c4": "string",
+        "c5": "string"
+      },
+      "at": "2026-11-29T16:50:36.582277+00:00",
+      "rowsBefore": 5,
+      "rowsAfter": 4,
+      "fieldsAfter": 6
+    },
+    {
+      "kind": "fill",
+      "column": "c2",
+      "value": "13.5",
+      "at": "2026-11-29T16:50:36.583316+00:00",
+      "rowsBefore": 4,
+      "rowsAfter": 4,
+      "fieldsAfter": 6
+    },
+    {
+      "kind": "annotate",
+      "annotations": {
+        "c0": {
+          "name": "amostra_id",
+          "description": "Campo sintetico de demonstracao: amostra_id",
+          "type": "string",
+          "role": "ignore"
+        },
+        "c1": {
+          "name": "data",
+          "description": "Campo sintetico de demonstracao: data",
+          "type": "date",
+          "role": "ignore"
+        },
+        "c2": {
+          "name": "temperatura_c",
+          "description": "Campo sintetico de demonstracao: temperatura_c",
+          "type": "number",
+          "role": "input"
+        },
+        "c3": {
+          "name": "humidade_pct",
+          "description": "Campo sintetico de demonstracao: humidade_pct",
+          "type": "integer",
+          "role": "input"
+        },
+        "c4": {
+          "name": "local",
+          "description": "Campo sintetico de demonstracao: local",
+          "type": "string",
+          "role": "input"
+        },
+        "c5": {
+          "name": "classe",
+          "description": "Campo sintetico de demonstracao: classe",
+          "type": "string",
+          "role": "target"
+        }
+      },
+      "purpose": "Demonstrar a classificacao de observacoes sinteticas de clima.",
+      "task": "classification",
+      "at": "2026-11-29T16:50:36.584366+00:00",
+      "rowsBefore": 4,
+      "rowsAfter": 4,
+      "fieldsAfter": 6
+    }
+  ],
+  "fieldMapping": [
+    {
+      "id": "c0",
+      "name": "amostra_id",
+      "original_name": "amostra_id",
+      "type": "string",
+      "description": "Campo sintetico de demonstracao: amostra_id",
+      "role": "ignore"
+    },
+    {
+      "id": "c1",
+      "name": "data",
+      "original_name": "data",
+      "type": "date",
+      "description": "Campo sintetico de demonstracao: data",
+      "role": "ignore"
+    },
+    {
+      "id": "c2",
+      "name": "temperatura_c",
+      "original_name": "temperatura_c",
+      "type": "number",
+      "description": "Campo sintetico de demonstracao: temperatura_c",
+      "role": "input"
+    },
+    {
+      "id": "c3",
+      "name": "humidade_pct",
+      "original_name": "humidade_pct",
+      "type": "integer",
+      "description": "Campo sintetico de demonstracao: humidade_pct",
+      "role": "input"
+    },
+    {
+      "id": "c4",
+      "name": "local",
+      "original_name": "local",
+      "type": "string",
+      "description": "Campo sintetico de demonstracao: local",
+      "role": "input"
+    },
+    {
+      "id": "c5",
+      "name": "classe",
+      "original_name": "classe",
+      "type": "string",
+      "description": "Campo sintetico de demonstracao: classe",
+      "role": "target"
+    }
+  ],
+  "exportedAt": "2026-11-29T16:50:36.607872+00:00",
+  "standards": {
+    "Data Package": "1",
+    "Table Schema": "1"
+  },
+  "license": null,
+  "licenseStatus": "unknown"
+}

@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 from models import Author, DataFile, Dataset, License, RelatedResource
+from filters import language_code
 
 
 def as_dict(value):
@@ -136,6 +137,13 @@ def normalize_zenodo_record(record):
         license_data = License(identifier=text(raw_license))
 
     keywords = metadata.get("keywords")
+    raw_languages = metadata.get("languages")
+    if isinstance(raw_languages, list):
+        languages = [language_code(value.get("id") if isinstance(value, dict) else value) for value in raw_languages]
+    elif isinstance(metadata.get("language"), str):
+        languages = [language_code(metadata["language"])]
+    else:
+        languages = None
     return Dataset(
         source="Zenodo",
         identifier=record_identifier(record.get("id")),
@@ -156,4 +164,5 @@ def normalize_zenodo_record(record):
         access_conditions=plain_text(metadata.get("access_conditions")),
         embargo_date=text(metadata.get("embargo_date")),
         related_resources=_collection(metadata.get("related_identifiers"), _related),
+        languages=[value for value in languages if value] if languages is not None else None,
     )

@@ -1,0 +1,9 @@
+{% extends "workbench.html" %}
+{% block title %}Metadados guardados{% endblock %}
+{% block content %}
+<p class="back-link"><a href="{{ url_for('index', q=query, page=page, _anchor='saved-results', **filter_params) }}">Voltar à pesquisa</a></p>
+<div class="comparison-workspace"><section class="workbench-panel dataset-detail">
+<p class="analysis-note">Cópia local dos metadados. <a href="{{ dataset_local_url(dataset, q=query, page=page, **filter_params) }}">Consultar novamente a fonte</a>.</p>
+{% with error=none %}{% include "_detail_content.html" %}{% endwith %}
+</section><aside>{% include "_selection.html" %}</aside></div>
+{% endblock %}

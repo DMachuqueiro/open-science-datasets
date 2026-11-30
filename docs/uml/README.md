@@ -1,27 +1,39 @@
-# Diagrama UML de casos de uso
+# Modelos do projeto
 
-O ficheiro [casos-de-uso.drawio](casos-de-uso.drawio) representa as funcionalidades previstas da aplicação **Open Science Datasets**, com base no [README do projeto](../../README.md) e nos [requisitos](../requisitos.md). O diagrama não indica que essas funcionalidades já estejam implementadas.
+Modelámos os casos de uso, os componentes e o processo de descoberta e preparação para documentar a organização do projeto. Incluímos os ficheiros editáveis no repositório, junto do código.
 
-O ator **Utilizador**, fora da fronteira do sistema, está ligado por associações simples, sem setas, aos oito casos de uso dentro dessa fronteira:
+| Modelo | Artefacto | Como abrir |
+|---|---|---|
+| UML de casos de uso | [casos-de-uso.drawio](casos-de-uso.drawio) | diagrams.net / draw.io Desktop: File → Open from → Device |
+| UML de componentes | [componentes.puml](componentes.puml) | PlantUML ou extensão PlantUML do editor |
+| Processo BPMN 2.0 | [descoberta-preparacao.bpmn](descoberta-preparacao.bpmn) | Camunda Modeler ou outro editor BPMN compatível |
 
-| Caso de uso | Requisito |
-|---|---|
-| pesquisar datasets | RF01 |
-| consultar metadados | RF02 |
-| filtrar resultados | RF03 |
-| selecionar datasets | RF04 |
-| comparar datasets | RF05 |
-| relacionar datasets | RF06 |
-| preparar dados para IA | RF07 |
-| exportar resultados | RF08 |
+O diagrama de casos de uso apresenta o ator Utilizador e os casos de uso RF01–RF08, RF17 e RF18. RF09/RF10 são realizados pelos adaptadores que suportam a descoberta. RF13/RF14/RF15/RF16 detalham análise, anotação, normas e histórico da preparação/exportação.
 
-Esta primeira vista apresenta as interações do utilizador. As integrações previstas com OpenAIRE, Zenodo e re3data constituem o contexto dessas funcionalidades. Não são usadas relações `include` ou `extend`, pois esta vista não especifica dependências entre os casos de uso.
+No diagrama de componentes, separámos a interface, as rotas, os adaptadores, o modelo comum, o transporte, a análise, a preparação, a persistência SQLite e os esquemas normativos. As relações e preparações pertencem à identidade do navegador; o catálogo de metadados públicos é comum à instalação. Guardamos a seleção em localStorage.
 
-## Abrir e editar
+O processo BPMN inclui eventos de início/fim, tarefas de utilizador e serviço, decisões exclusivas e fluxos de sequência. Representa pesquisa, consulta das fontes, seleção/comparação/relações, escolha do ficheiro, verificação do âmbito, download limitado, análise, preparação, anotações, validação e exportação. O ramo de formato/acesso não suportado informa o utilizador. O ramo de validação inválida regressa às anotações/tratamentos. O modelo é descritivo, com `isExecutable=false`.
 
-1. Abrir [diagrams.net](https://app.diagrams.net/) e escolher **Device / Dispositivo**, se for solicitado um local de armazenamento.
-2. Selecionar **File → Open From → Device** (ou a opção equivalente no idioma da interface).
-3. Escolher `docs/uml/casos-de-uso.drawio` no repositório.
-4. Após editar, guardar o ficheiro no mesmo caminho, mantendo a extensão `.drawio`.
+## Vista rápida dos componentes
 
-Também é possível abrir o ficheiro na aplicação draw.io Desktop. O diagrama é guardado como XML não comprimido, para permitir a consulta das alterações no Git.
+```mermaid
+flowchart LR
+    UI[Interface Jinja / JavaScript / CSS] --> F[Rotas Flask]
+    F --> U[Pesquisa conjunta em paralelo]
+    U --> A[Adaptadores Zenodo / OpenAIRE / re3data]
+    A --> E[APIs externas]
+    F --> S[SQLite e sessão]
+    F --> D[Download validado]
+    D --> Z[Ficheiros públicos Zenodo]
+    F --> P[Análise CSV / JSON]
+    F --> T[Preparação e anotações]
+    T --> P
+    T --> N[Validação Frictionless v1]
+    T --> ZIP[ZIP: dados, original e descrição]
+```
+
+Esta vista Mermaid é um resumo de navegação; o ficheiro PlantUML contém o modelo UML de componentes. O BPMN é fornecido em XML com o respetivo diagrama BPMN DI. As anotações e o histórico não alteram os ficheiros originais nas fontes. Não há entrada de ficheiros locais.
+
+A navegação principal inclui Pesquisa em todas as fontes, Pesquisa de repositórios, As minhas preparações para IA, A minha coleção, Comparação e Relações. A homepage consulta Zenodo e OpenAIRE em paralelo, agrupa duplicados da mesma página e apresenta falhas por fonte. Datas e língua são aplicadas nas APIs; o formato OpenAIRE é verificado nos metadados da página, com cobertura identificada. O catálogo SQL aparece nos resultados como Metadados já guardados.
+
+A [matriz de entrega](../entrega.md) identifica a evidência de cada requisito.

@@ -6,10 +6,22 @@
             <span class="brand-mark">{{ icon('network') }}</span>
             <span>Open Science<span class="brand-subtitle">DATASETS</span></span>
         </a>
-        <nav class="main-nav" aria-label="Navegação principal">
-            <a class="nav-link {% if dataset is not defined %}is-active{% endif %}" href="{{ url_for('index') }}" {% if dataset is not defined %}aria-current="page"{% endif %}>{{ icon('search') }}<span>Explorar</span></a>
-            <a class="nav-link" href="#selection-heading">{{ icon('bookmark') }}<span>A minha seleção</span></a>
+        <button class="navigation-toggle secondary" type="button" aria-expanded="false" aria-controls="main-navigation" hidden>Menu</button>
+        <nav id="main-navigation" class="main-nav" aria-label="Navegação principal">
+            {% set active = request.endpoint == 'index' or request.endpoint in ['dataset_detail','integrations.openaire_detail','catalog.detail','inspection.inspect_dataset','integrations.openaire_inspect'] %}
+            <a class="nav-link {% if active %}is-active{% endif %}" href="{{ url_for('index') }}" {% if active %}aria-current="page"{% endif %}>{{ icon('search') }}<span>Pesquisa em todas as fontes</span></a>
+            {% set active = request.endpoint in ['integrations.repositories','integrations.repository'] %}
+            <a class="nav-link {% if active %}is-active{% endif %}" href="{{ url_for('integrations.repositories') }}" {% if active %}aria-current="page"{% endif %}>{{ icon('globe') }}<span>Pesquisa de repositórios</span></a>
+            {% set active = request.endpoint and request.endpoint.startswith('workspaces.') %}
+            <a class="nav-link {% if active %}is-active{% endif %}" href="{{ url_for('workspaces.index') }}" {% if active %}aria-current="page"{% endif %}>{{ icon('file') }}<span>As minhas preparações para IA</span></a>
+            {% set active = request.endpoint == 'collection' %}
+            <a class="nav-link {% if active %}is-active{% endif %}" href="{{ url_for('collection') }}" {% if active %}aria-current="page"{% endif %}>{{ icon('bookmark') }}<span>A minha coleção</span></a>
+            {% set active = request.endpoint == 'comparison.compare' %}
+            <a class="nav-link {% if active %}is-active{% endif %}" href="{{ url_for('comparison.compare') }}" {% if active %}aria-current="page"{% endif %}>{{ icon('compare') }}<span>Comparação</span></a>
+            {% set active = request.endpoint == 'catalog.relations' %}
+            <a class="nav-link {% if active %}is-active{% endif %}" href="{{ url_for('catalog.relations') }}" {% if active %}aria-current="page"{% endif %}>{{ icon('network') }}<span>Relações</span></a>
         </nav>
         <span class="source-indicator">{{ icon('globe') }} Ciência aberta</span>
     </div>
 </header>
+<script src="{{ url_for('static', filename='navigation.js') }}" defer></script>

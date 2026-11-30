@@ -1,0 +1,7 @@
+{% extends "workbench.html" %}
+{% block title %}A minha coleção{% endblock %}
+{% block content %}
+<header class="workbench-heading"><p class="eyebrow">DATASETS GUARDADOS</p><h1>A minha coleção</h1><p>Consulta os datasets que guardaste neste navegador. Podes abrir os detalhes, comparar datasets, registar relações ou remover elementos da coleção.</p></header>
+<div class="collection-content">{% include "_selection.html" %}</div>
+<a class="text-link" href="{{ url_for('index') }}">Pesquisar mais datasets</a>
+{% endblock %}

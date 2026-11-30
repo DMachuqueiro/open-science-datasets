@@ -222,6 +222,7 @@ class DetailTests(unittest.TestCase):
         page = self.detail()
         # Só este script estático da aplicação é permitido na página direta.
         page = page.replace('<script src="/static/selection.js" defer></script>', "")
+        page = page.replace('<script src="/static/navigation.js" defer></script>', "")
         for unsafe in ("<img", "<script", "<b>Texto</b>", "danger()", 'href="javascript:', 'href="data:'):
             with self.subTest(unsafe=unsafe):
                 self.assertNotIn(unsafe, page)

@@ -1,0 +1,6 @@
+amostra_id,data,temperatura_c,humidade_pct,local,classe
+001,2026-01-01,14.2,70,Lisboa,normal
+002,2026-01-02,15.1,68,Lisboa,normal
+003,2026-01-03,,75,Porto,chuva
+003,2026-01-03,,75,Porto,chuva
+004,2026-01-04,12.8,82,Porto,chuva

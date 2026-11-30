@@ -1,0 +1,18 @@
+{% from "_icons.html" import icon %}
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Pesquisa em todas as fontes{% endblock %} — Open Science Datasets</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='selection.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='workbench.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
+</head>
+<body>
+    {% include "_site_header.html" %}
+    <main id="main-content" class="page-shell workbench-page">{% for message in get_flashed_messages() %}<p class="analysis-note" role="status">{{ message }}</p>{% endfor %}{% block content %}{% endblock %}</main>
+    {% include "_site_footer.html" %}
+</body>
+</html>

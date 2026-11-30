@@ -1,0 +1,3 @@
+{% extends "workbench.html" %}
+{% block title %}Não foi possível concluir{% endblock %}
+{% block content %}<section class="workbench-panel"><h1>Não foi possível concluir o pedido</h1><p role="alert">{{ error }}</p><a href="{{ url_for('index') }}">Pesquisa em todas as fontes</a></section>{% endblock %}

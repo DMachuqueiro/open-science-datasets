@@ -8,6 +8,8 @@ from unittest.mock import Mock, patch
 
 from app import app
 from filters import read_filters
+from models import SearchPage
+from zenodo import search_datasets
 
 
 class Links(HTMLParser):
@@ -25,6 +27,9 @@ class FilterTests(unittest.TestCase):
     def setUp(self):
         app.config.update(TESTING=True)
         self.client = app.test_client()
+        other = patch("discovery.search_openaire", return_value=SearchPage())
+        other.start()
+        self.addCleanup(other.stop)
         patcher = patch("zenodo.requests.get")
         self.get = patcher.start()
         self.addCleanup(patcher.stop)
@@ -37,7 +42,6 @@ class FilterTests(unittest.TestCase):
         self.params = {
             "q": "climate OR ocean", "page": 2,
             "date_from": "2020-01-01", "date_to": "2025-12-31",
-            "license": "cc-by-4.0", "file_format": "csv",
         }
 
     def test_filters_are_combined_in_one_remote_request_before_pagination(self):
@@ -45,7 +49,7 @@ class FilterTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.get.assert_called_once()
         self.assertEqual(self.get.call_args.kwargs["params"], {
-            "q": '(climate OR ocean) AND publication_date:[2020-01-01 TO 2025-12-31] AND license.identifier:"cc-by-4.0" AND filetype:"csv"',
+            "q": '(climate OR ocean) AND publication_date:[2020-01-01 TO 2025-12-31]',
             "type": "dataset", "page": 2, "size": 20,
         })
         self.assertIn("65 resultados indicados", response.get_data(as_text=True))
@@ -58,8 +62,9 @@ class FilterTests(unittest.TestCase):
             ({"file_format": ".CSV"}, 'filetype:"csv"'),
         ):
             with self.subTest(params=params):
-                response = self.client.get("/", query_string={"q": "climate", **params})
-                self.assertEqual(response.status_code, 200)
+                filters, errors = read_filters(params)
+                self.assertEqual(errors, {})
+                search_datasets("climate", filters=filters)
                 self.assertEqual(self.get.call_args.kwargs["params"]["q"], f"(climate) AND {clause}")
 
     def test_equal_dates_and_whitespace_are_accepted(self):
@@ -82,6 +87,9 @@ class FilterTests(unittest.TestCase):
             ({"file_format": "a" * 41}, "file_format"),
         ):
             with self.subTest(params=params):
+                if key in {"license", "file_format"}:
+                    self.assertIn(key, read_filters(params)[1])
+                    continue
                 response = self.client.get("/", query_string={"q": "climate", **params})
                 html = response.get_data(as_text=True)
                 self.assertEqual(response.status_code, 400)
@@ -97,7 +105,7 @@ class FilterTests(unittest.TestCase):
         links = Links(html).links
         for attrs in [a for a in links if a.get("rel") in {"prev", "next"} or "data-dataset-detail" in a]:
             params = parse_qs(urlsplit(attrs["href"]).query)
-            for key in ("q", "date_from", "date_to", "license", "file_format"):
+            for key in ("q", "date_from", "date_to"):
                 self.assertEqual(params[key], [self.params[key]])
         self.assertEqual(len([a for a in links if a.get("rel") in {"prev", "next"}]), 2)
 
@@ -114,8 +122,8 @@ class FilterTests(unittest.TestCase):
         html = self.client.get("/", query_string=self.params).get_data(as_text=True)
         restart = [a for a in Links(html).links if "page=1" in a["href"]][0]
         params = parse_qs(urlsplit(restart["href"]).query)
-        self.assertEqual(params["license"], ["cc-by-4.0"])
-        self.assertEqual(params["file_format"], ["csv"])
+        self.assertEqual(params["date_from"], ["2020-01-01"])
+        self.assertEqual(params["date_to"], ["2025-12-31"])
 
     def test_direct_detail_return_preserves_filters(self):
         self.get.return_value.json.return_value = self.record
