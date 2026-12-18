@@ -19,7 +19,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests
 ```
 
-## Documenta??o em portugu?s
+## Documentação em português
 
 Desenvolvemos uma aplicação web em Flask para descobrir, selecionar, comparar, relacionar e preparar datasets científicos para inteligência artificial. Integrámos as APIs do **Zenodo**, **OpenAIRE Graph** e **re3data** e criámos um catálogo pesquisável em **SQLite**.
 
