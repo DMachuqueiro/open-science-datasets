@@ -1,5 +1,26 @@
 # Open Science Datasets
 
+**Find, compare and prepare research datasets for machine learning.** Our team built a Flask application that searches Zenodo and OpenAIRE in parallel, looks up repositories through re3data and indexes metadata in SQLite.
+
+A researcher can compare up to four datasets, inspect missing values and duplicate rows, then export a prepared dataset with a record of the transformations. See the [sample files](examples/) and [validation matrix](docs/entrega.md).
+
+| Engineering task | Start here |
+| --- | --- |
+| Search across sources | [Discovery](discovery.py) and [integrations](integrations.py) |
+| Check data quality | [CSV profiling](profiling.py) and [JSON profiling](json_profiling.py) |
+| Prepare an export | [Preparation](preparation.py) and [schemas](schemas/) |
+
+### Run the Python tests
+
+From the repository root in an activated virtual environment, run the following commands. The suite includes 181 tests covering search, inspection, comparison and other application features.
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
+```
+
+## Documenta??o em portugu?s
+
 Desenvolvemos uma aplicação web em Flask para descobrir, selecionar, comparar, relacionar e preparar datasets científicos para inteligência artificial. Integrámos as APIs do **Zenodo**, **OpenAIRE Graph** e **re3data** e criámos um catálogo pesquisável em **SQLite**.
 
 ## Funcionalidades
